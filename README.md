@@ -1,5 +1,8 @@
 # Knowing When Not to Call It: project website
 
+- Website: <https://bhumika2006-hue.github.io/fatty-liver-uncertainty/>
+- Demo (stub model): <https://huggingface.co/spaces/bhumika-tewari-282006/fatty-liver-demo>
+
 Public companion to the research paper and the systematic review.
 **Research prototype. Not a medical device. Not for diagnosis.**
 

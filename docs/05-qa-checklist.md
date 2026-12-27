@@ -1,6 +1,13 @@
 # QA checklist (27 December 2026)
 
-Run on Windows, against the built site on this computer. Nothing has been tested online yet.
+Most checks ran on Windows against the built site. The site and demo are now online.
+
+## Checked online, 27 December 2026
+
+- GitHub Actions deploy succeeded; all eight pages, the CSV and JSON downloads and the fonts load.
+- The Space runs on free CPU hardware. A drawn test picture gave a set, probabilities and a defer flag.
+- The demo loads inside the Demo page.
+- Lighthouse on the live site: Home 100, Survey 98, Demo 100 for performance; 100 for the other categories.
 
 ## Passed
 
@@ -39,9 +46,8 @@ Background, Method and Reproducibility were not re-measured after their wording 
 
 ## Not tested
 
-- [ ] The GitHub Actions workflow (the file parses; it has never run).
 - [ ] Vercel.
-- [ ] The Space on Hugging Face, including ZeroGPU and Python 3.12.
+- [ ] The Space on ZeroGPU (it runs on CPU Basic), and its upload clean-up on the server.
 - [ ] A screen reader.
 - [ ] Safari, Firefox, and a real phone.
 - [ ] Sending the contact form (it opens your email program).
