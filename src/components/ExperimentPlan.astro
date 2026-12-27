@@ -1,0 +1,57 @@
+---
+// What will be measured, for the experiments that have no numbers yet. A plan, not findings.
+import Cite from "./Cite.astro";
+import { href } from "../lib/href";
+import { minCalibrationSize } from "../lib/conformal";
+import type { ExperimentName } from "../lib/results";
+
+interface Props { names: ExperimentName[]; refs: string[] }
+const { names, refs } = Astro.props;
+
+const experiments: Record<ExperimentName, { title: string; question: string; measure: string; against: string }> = {
+  coverage: { title: "Coverage vs target", question: "Do the sets hold the true type as often as promised?", measure: "Share of test cases whose set holds the true type, with a 95% interval, at each target.", against: "Standard conformal sets that ignore the order of the types." },
+  setSize: { title: "Set size", question: "Are the sets small enough to be useful?", measure: "Mean number of types per set, and the share of cases with 1, 2, 3 and 4.", against: "The same standard conformal sets." },
+  abstention: { title: "Accuracy vs deferral", question: "Does deferring unclear cases help with the rest?", measure: "Accuracy on the cases not deferred, against the share deferred.", against: "A single-label classifier that defers its least confident cases." },
+  calibration: { title: "Calibration", question: "Does stated confidence match how often the model is right?", measure: "Reliability diagram and expected calibration error.", against: "The same network before temperature scaling." },
+  subgroups: { title: "Coverage per type, site and subgroup", question: "Does anyone get worse coverage than the average?", measure: "Coverage for each group, with its number of cases and interval.", against: "The overall coverage and the target." },
+};
+const targets = [80, 90, 95, 99];
+const smallest = targets.map((t) => `${minCalibrationSize((100 - t) / 100)} for ${t}%`).join(", ");
+const steps = [
+  ["Ethics and data", "Work with a pathology department to get de-identified biopsy images, with ethics committee approval."],
+  ["Labelling", "Two pathologists read each case for fat, inflammation, ballooning, Mallory-Denk bodies and fibrosis. Their agreement is reported."],
+  ["Splitting", "Patients are divided into training, tuning, calibration and test groups. No patient is in two."],
+  ["Model and calibration", "Train the network, fit the temperature, then set the conformal thresholds."],
+  ["Testing", "Run each experiment once on the test group and publish the numbers with the code that made them."],
+];
+---
+<section class="section" aria-labelledby="questions-h">
+  <h2 id="questions-h">What will be tested</h2>
+  <div class="plan">
+    {names.map((name) => (
+      <article class="card" id={name}>
+        <h3>{experiments[name].title}</h3>
+        <p><strong>{experiments[name].question}</strong></p>
+        <dl>
+          <div><dt>Measured</dt><dd>{experiments[name].measure}</dd></div>
+          <div><dt>Compared with</dt><dd>{experiments[name].against}</dd></div>
+        </dl>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="protocol-h">
+  <h2 id="protocol-h">How it will be run</h2>
+  <ol class="list-decimal pl-6" style="max-width: var(--measure)">
+    {steps.map(([name, what]) => <li class="mb-2"><strong>{name}.</strong> {what}</li>)}
+  </ol>
+  <p class="mt-4">
+    Coverage targets are {targets.join("%, ")}%. The calibration group must be larger than the bare minimum of {smallest}
+    cases for the thresholds to be finite, and far larger for them to be stable.<Cite list={refs} id="angelopoulos-2021" />
+  </p>
+  <p>
+    Because pathologists disagree about ballooning, agreement between the two readers will be reported alongside the
+    model's results.<Cite list={refs} id="brunt-2022" /> <a href={href("/method/")}>The method itself</a>
+  </p>
+</section>

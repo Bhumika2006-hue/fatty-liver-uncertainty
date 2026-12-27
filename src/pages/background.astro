@@ -1,0 +1,180 @@
+---
+import Base from "../layouts/Base.astro";
+import FourTypes from "../components/FourTypes.astro";
+import Cite from "../components/Cite.astro";
+import ReferenceList from "../components/ReferenceList.astro";
+import Disclaimer from "../components/Disclaimer.astro";
+import { href } from "../lib/href";
+
+// Reference numbers follow the order sources first appear on the page.
+const refs = [
+  "brown-2016", "aasld-2023", "younossi-2023", "matteoni-1999", "pagadala-2012", "angulo-2015", "rinella-2023",
+  "bataller-2005", "mchugh-2012", "angelopoulos-2021",
+];
+const contents = [
+  ["overview", "Overview"], ["types", "Types 1-4"], ["assess", "How it is assessed"], ["naming", "Names"],
+  ["glossary", "Glossary"], ["refs", "References"],
+];
+const types = [
+  ["1", "Fat alone", "No"],
+  ["2", "Fat and lobular inflammation", "No"],
+  ["3", "Fat and ballooning", "Yes"],
+  ["4", "Fat, ballooning, and Mallory-Denk bodies or fibrosis", "Yes"],
+];
+const glossary: [string, string, string[]][] = [
+  ["Ballooning", "Injury that leaves a liver cell (hepatocyte) swollen, with pale cytoplasm and wispy strands. A ballooned cell can be several times the usual size.", ["brown-2016"]],
+  ["Biopsy", "A small sample of liver tissue examined under a microscope. It is the reference standard for grading and staging, limited by risk and cost.", ["aasld-2023"]],
+  ["Cirrhosis", "The end stage of liver scarring, reached when fibrosis is advanced. It can lead to liver failure.", ["bataller-2005"]],
+  ["Coverage", "How often a prediction set contains the true answer, compared with the target chosen in advance.", ["angelopoulos-2021"]],
+  ["Elastography", "A test that estimates how stiff the liver is, used to assess scarring.", ["aasld-2023"]],
+  ["Fibrosis", "Scarring: a build-up of collagen and other structural proteins in the liver.", ["bataller-2005"]],
+  ["Kappa (κ)", "A measure of how far two or more readers agree beyond what chance would give. 1 is perfect agreement.", ["mchugh-2012"]],
+  ["Lobular inflammation", "Immune cells, mainly lymphocytes and clusters of Kupffer cells, inside the liver's lobules.", ["brown-2016"]],
+  ["Mallory-Denk body", "A clump of misfolded structural protein (keratin) inside a liver cell, often a ballooned one. Not unique to fatty liver disease.", ["brown-2016"]],
+  ["MASLD", "Metabolic dysfunction-associated steatotic liver disease: the current name that replaced NAFLD.", ["rinella-2023"]],
+  ["MRI-PDFF", "An MRI method (proton density fat fraction) that measures the amount of fat in the liver.", ["aasld-2023"]],
+  ["Prediction set", "A list of answers that remain plausible, returned in place of a single answer.", ["angelopoulos-2021"]],
+  ["Steatohepatitis", "Fatty liver with liver cell injury and inflammation. Called NASH, or MASH in the current naming.", ["brown-2016", "rinella-2023"]],
+  ["Steatosis", "Fat stored inside liver cells. It is usually counted as significant once it involves at least 5% of them.", ["brown-2016"]],
+];
+---
+<Base title="Background" description="A plain-language explainer of fatty liver disease and the four Matteoni types, with a glossary and references.">
+  <section class="py-12">
+    <h1>Background</h1>
+    <p class="text-lg">What fatty liver disease is, and what types 1 to 4 mean.</p>
+    <p class="small muted">
+      Written for a student research project and not reviewed by a clinician. This is general information about a research topic, not medical advice. If you are worried about your liver, speak
+      to a doctor.
+    </p>
+  </section>
+
+  <div class="with-toc">
+    <nav class="toc" aria-label="On this page">
+      <p class="small mb-2"><strong>On this page</strong></p>
+      <ul>{contents.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+    </nav>
+
+    <div>
+      <section class="section" id="overview" aria-labelledby="overview-h">
+        <h2 id="overview-h">What is fatty liver disease?</h2>
+        <p>
+          The liver can store fat inside its cells. This is called <em>steatosis</em>, and it is usually counted as
+          significant once at least 5% of liver cells are involved. Fat on its own is common and has many possible
+          causes.<Cite list={refs} id="brown-2016" />
+        </p>
+        <p>
+          Most people with non-alcoholic fatty liver disease have no symptoms, or only vague ones.<Cite list={refs} id="aasld-2023" />
+          A 2023 analysis put its worldwide prevalence at about 30%, and at about 34% in South Asia, although the South
+          Asian estimate is uncertain (95% confidence interval 23% to 47%).<Cite list={refs} id="younossi-2023" />
+        </p>
+        <p>
+          Fat alone has generally been considered benign, though some cases probably progress. When fat comes with liver
+          cell injury and inflammation, it is called <em>steatohepatitis</em>, which can advance to cirrhosis and liver
+          cancer.<Cite list={refs} id="brown-2016" />
+        </p>
+      </section>
+
+      <section class="section" id="types" aria-labelledby="types-h">
+        <h2 id="types-h">Types 1 to 4</h2>
+        <p>
+          In 1999, Matteoni and colleagues sorted liver biopsies by what they showed, including fat, inflammation,
+          ballooning, Mallory-Denk bodies and fibrosis, then compared how patients fared.<Cite list={refs} id="matteoni-1999" />
+        </p>
+        <FourTypes />
+        <div class="table-wrap mt-6">
+          <table>
+            <thead><tr><th scope="col">Type</th><th scope="col">What the biopsy shows</th><th scope="col">Counted as NASH</th></tr></thead>
+            <tbody>{types.map(([n, shows, nash]) => <tr><th scope="row">{n}</th><td>{shows}</td><td>{nash}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="small muted mt-2">Type definitions as tabulated by Pagadala and McCullough.<Cite list={refs} id="pagadala-2012" /></p>
+
+        <h3 class="mt-8">Why the type matters</h3>
+        <p>
+          In the 132 patients studied, cirrhosis was more common in types 2 to 4 together (22%) than in type 1 (4%), and
+          most liver-related deaths were in type 4.<Cite list={refs} id="matteoni-1999" />
+        </p>
+
+        <h3 class="mt-8">Limits of this classification</h3>
+        <ul class="list-disc pl-6 mb-4" style="max-width: var(--measure)">
+          <li class="mb-2">
+            A later study of 619 patients found that fibrosis stage, and no other feature of steatohepatitis, was
+            independently linked to long-term survival and liver events.<Cite list={refs} id="angulo-2015" />
+          </li>
+          <li class="mb-2">
+            Current descriptions of steatohepatitis expect inflammation alongside ballooning, so the types do not map
+            exactly onto them.<Cite list={refs} id="brown-2016" />
+          </li>
+          <li class="mb-2">
+            Pathologists do not always agree on what they see. <a href={href("/#problem")}>The numbers are on the home page</a>.
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="assess" aria-labelledby="assess-h">
+        <h2 id="assess-h">How it is assessed</h2>
+        <p>
+          The four types are defined by what a pathologist sees in a <strong>biopsy</strong>. Biopsy remains the reference
+          standard for grading and staging, but it carries risk and cost.<Cite list={refs} id="aasld-2023" />
+        </p>
+        <p>Tests without a biopsy measure some things well, but not all of these features:</p>
+        <ul class="list-disc pl-6" style="max-width: var(--measure)">
+          <li class="mb-2"><strong>Ultrasound</strong> can detect fat but misses milder amounts.<Cite list={refs} id="aasld-2023" /></li>
+          <li class="mb-2"><strong>MRI-PDFF</strong> can measure how much fat there is.<Cite list={refs} id="aasld-2023" /></li>
+          <li class="mb-2"><strong>Elastography</strong> estimates stiffness, a guide to scarring.<Cite list={refs} id="aasld-2023" /></li>
+        </ul>
+      </section>
+
+      <section class="section" id="naming" aria-labelledby="naming-h">
+        <h2 id="naming-h">Names have changed</h2>
+        <p>
+          In 2023 an international consensus renamed non-alcoholic fatty liver disease (NAFLD) to metabolic
+          dysfunction-associated steatotic liver disease (MASLD), and NASH to MASH. The definitions differ: MASLD requires
+          at least one cardiometabolic risk factor.<Cite list={refs} id="rinella-2023" />
+        </p>
+        <p>
+          This project keeps the older words where it describes the Matteoni types, which were defined under them. The
+          <a href={href("/survey/#taxonomy")}>survey page</a> shows how the names relate.
+        </p>
+      </section>
+
+      <section class="section" id="glossary" aria-labelledby="glossary-h">
+        <h2 id="glossary-h">Glossary</h2>
+        <p class="glossary-search">
+          <label for="term-search">Search the glossary</label>
+          <input id="term-search" type="search" autocomplete="off" />
+        </p>
+        <p class="small muted" role="status" id="term-count">{glossary.length} terms</p>
+        <dl>
+          {glossary.map(([term, meaning, sources]) => (
+            <div class="term">
+              <dt>{term}</dt>
+              <dd>{meaning}{sources.map((id) => <Cite list={refs} id={id} />)}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="section" id="refs" aria-labelledby="refs-h">
+        <h2 id="refs-h">References</h2>
+        <ReferenceList ids={refs} showChecked />
+        <div class="mt-6"><Disclaimer /></div>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>("#term-search")!;
+  const terms = [...document.querySelectorAll<HTMLElement>(".term")];
+  const count = document.querySelector("#term-count")!;
+  input.addEventListener("input", () => {
+    const query = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const term of terms) {
+      term.hidden = !term.textContent!.toLowerCase().includes(query);
+      if (!term.hidden) shown++;
+    }
+    count.textContent = shown ? `${shown} ${shown === 1 ? "term" : "terms"}` : "No matching terms";
+  });
+</script>

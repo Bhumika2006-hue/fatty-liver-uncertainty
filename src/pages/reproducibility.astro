@@ -1,0 +1,143 @@
+---
+import Base from "../layouts/Base.astro";
+import Cite from "../components/Cite.astro";
+import ReferenceList from "../components/ReferenceList.astro";
+import Disclaimer from "../components/Disclaimer.astro";
+import { results, survey, site } from "../lib/data";
+import { href } from "../lib/href";
+import requirements from "../../space/requirements.txt?raw";
+import spaceReadme from "../../space/README.md?raw";
+import pkg from "../../package.json";
+
+const refs = ["matteoni-1999", "angulo-2015", "brunt-2022", "barber-2021", "angelopoulos-2021"];
+const toc = [["data", "Data"], ["environment", "Environment"], ["reproduce", "Tables and figures"], ["model-card", "Model card"], ["limitations", "Limitations"], ["ethics", "Ethics"], ["refs", "References"]];
+const spaceSettings = spaceReadme.split("---")[1]!.trim();
+const packages = Object.entries({ ...pkg.dependencies, ...pkg.devDependencies }).sort();
+
+const experiments: [keyof typeof results.experiments, string][] = [
+  ["coverage", "Coverage vs target"], ["setSize", "Set size"], ["abstention", "Accuracy vs deferral"],
+  ["calibration", "Calibration"], ["subgroups", "Coverage per site or subgroup"],
+];
+const rows = [
+  ...experiments.map(([key, name]) => {
+    const e = results.experiments[key];
+    return {
+      name, source: e.status === "reported" ? `${e.provenance.script} at ${e.provenance.commit.slice(0, 7)}, ${e.provenance.split} split` : "Test data, as set out in the experiment plan",
+      status: e.status === "reported" ? "Reported" : "Planned",
+    };
+  }),
+  { name: "Survey table and gap map", source: "data/survey_papers.json, drawn at build time", status: survey.prisma.status === "reported" ? "Built" : "Built from a starter list" },
+  { name: "Four-type and type 2 vs 3 schematics", source: "src/components/LiverPanel.astro", status: "Built" },
+  { name: "Method pipeline and worked example", source: "src/components/Pipeline.astro, src/pages/method.astro", status: "Built (made-up example numbers)" },
+];
+---
+<Base title="Reproducibility" description="Data sources, environment, model card, limitations and ethics for the project.">
+  <section class="py-12">
+    <h1>Reproducibility</h1>
+    <p class="text-lg">How to rebuild this site and demo, and what the study still needs.</p>
+    <p>
+      The website and the demo (with its stub model) can be rebuilt from the code. The study itself is at the planning
+      stage, so there are no experiments to reproduce.
+    </p>
+  </section>
+
+  <div class="with-toc">
+    <nav class="toc" aria-label="On this page">
+      <p class="small mb-2"><strong>On this page</strong></p>
+      <ul>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+    </nav>
+
+    <div>
+      <section class="section" id="data" aria-labelledby="data-h">
+        <h2 id="data-h">Data sources and licences</h2>
+        <p>
+          No data has been used so far. Assigning a type needs human liver biopsies read for fat, inflammation, ballooning, Mallory-Denk bodies and
+          fibrosis. A search on 27 December 2026 found no dataset on Kaggle that can support this. Files were not
+          downloaded or inspected.
+        </p>
+        <div class="table-wrap" tabindex="0" role="group" aria-label="Datasets examined">
+          <table>
+            <thead><tr><th scope="col">Source examined</th><th scope="col">Why it is not used</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://doi.org/10.6084/m9.figshare.26389069.v4">BEHSOF ultrasound images</a></th><td>Ultrasound, not biopsy, and the original was withdrawn by figshare for not following its terms.</td></tr>
+              <tr><th scope="row"><a href="https://www.kaggle.com/datasets/utkarshx27/non-alcohol-fatty-liver-disease">NAFLD population table (Kaggle, CC0)</a></th><td>No histology or images.</td></tr>
+              <tr><th scope="row"><a href="https://arxiv.org/abs/2506.03185">DLiPath donor-liver slides</a></th><td>No lobular inflammation label, so types 2 and 3 cannot be separated.</td></tr>
+              <tr><th scope="row"><a href="https://doi.org/10.1038/s41598-019-54904-6">Heinemann and colleagues, 2019</a></th><td>Mouse and rat tissue.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4">No patient data is stored in this project's repository.</p>
+      </section>
+
+      <section class="section" id="environment" aria-labelledby="environment-h">
+        <h2 id="environment-h">Environment</h2>
+        <details class="mb-3">
+          <summary>Website: Node {pkg.engines.node}</summary>
+          <p class="small mt-2">Exact versions are locked in <code>package-lock.json</code>.</p>
+          <ul class="small list-disc pl-6">{packages.map(([name, version]) => <li><code>{name}</code> {version}</li>)}</ul>
+        </details>
+        <details class="mb-3">
+          <summary>Demo app: Space settings and Python packages</summary>
+          <pre class="code">{spaceSettings}</pre>
+          <pre class="code">{requirements}</pre>
+        </details>
+        <p>These are the environments for the website and the demo. Training code will have its own.</p>
+      </section>
+
+      <section class="section" id="reproduce" aria-labelledby="reproduce-h">
+        <h2 id="reproduce-h">Tables and figures</h2>
+        <p>To rebuild the website:</p>
+        <pre class="code">npm ci
+npm test
+npm run build</pre>
+        <p>To run the demo app on your own computer (Python 3.12):</p>
+        <pre class="code">pip install gradio==6.34.0 -r space/requirements.txt
+python space/app.py</pre>
+        <div class="table-wrap mt-4" tabindex="0" role="group" aria-label="Source of each table and figure">
+          <table>
+            <thead><tr><th scope="col">Table or figure</th><th scope="col">Made from</th><th scope="col">Status</th></tr></thead>
+            <tbody>{rows.map((r) => <tr><th scope="row">{r.name}</th><td>{r.source}</td><td>{r.status}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="model-card" aria-labelledby="model-card-h">
+        <h2 id="model-card-h">Model card</h2>
+        <dl>
+          <div class="term"><dt>Model</dt><dd>{site.demo.modelIsStub ? "No trained model. The demo uses a stub that gives made-up numbers." : results.meta.modelVersion}</dd></div>
+          <div class="term"><dt>Intended use</dt><dd>Research on showing uncertainty when classifying fatty liver types.</dd></div>
+          <div class="term"><dt>Not for</dt><dd>Diagnosis, treatment decisions, screening or any part of patient care.</dd></div>
+          <div class="term"><dt>Input (planned)</dt><dd>Liver biopsy image.</dd></div>
+          <div class="term"><dt>Output (planned)</dt><dd>A set of neighbouring types, a probability for each type and a flag to defer.</dd></div>
+          <div class="term"><dt>Data and performance</dt><dd>Described in the <a href={href("/results/")}>experiment plan</a>. Nothing has been measured.</dd></div>
+        </dl>
+      </section>
+
+      <section class="section" id="limitations" aria-labelledby="limitations-h">
+        <h2 id="limitations-h">Limitations</h2>
+        <ul class="list-disc pl-6" style="max-width: var(--measure)">
+          <li class="mb-2">The four types come from a 1999 classification.<Cite list={refs} id="matteoni-1999" /> A later study found fibrosis stage, not the other features, was independently linked to long-term outcomes.<Cite list={refs} id="angulo-2015" /></li>
+          <li class="mb-2">Pathologists disagree about features such as ballooning, so the "true" label a model learns from is itself uncertain.<Cite list={refs} id="brunt-2022" /></li>
+          <li class="mb-2">Coverage is an average. It is not a promise for one patient or for every group.<Cite list={refs} id="barber-2021" /></li>
+          <li class="mb-2">The guarantee assumes new cases resemble the calibration cases. It can fail at another hospital or scanner.<Cite list={refs} id="angelopoulos-2021" /></li>
+          <li class="mb-2">Nothing here has been tested on patients.</li>
+        </ul>
+      </section>
+
+      <section class="section" id="ethics" aria-labelledby="ethics-h">
+        <h2 id="ethics-h">Ethics statement</h2>
+                <p>
+          This project has not collected or used patient data. Before any is used, approval from an ethics committee will
+          be needed, and images will need to be de-identified. The demo deletes uploads once it has read them and
+          asks visitors not to upload images that identify a patient.
+        </p>
+      </section>
+
+      <section class="section" id="refs" aria-labelledby="refs-h">
+        <h2 id="refs-h">References</h2>
+        <ReferenceList ids={refs} />
+        <div class="mt-6"><Disclaimer /></div>
+      </section>
+    </div>
+  </div>
+</Base>

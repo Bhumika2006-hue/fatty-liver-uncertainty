@@ -1,0 +1,24 @@
+---
+import LiverPanel from "./LiverPanel.astro";
+const types = [
+  { n: 1, name: "Fat alone", props: {}, alt: "Schematic liver cells containing round fat droplets and nothing else unusual." },
+  { n: 2, name: "Fat and lobular inflammation", props: { inflammation: true }, alt: "Fat droplets plus a small cluster of immune cells between the liver cells." },
+  { n: 3, name: "Fat and ballooning", props: { ballooning: true }, alt: "Fat droplets plus one liver cell that is swollen, pale and much larger than its neighbours." },
+  { n: 4, name: "Ballooning with Mallory-Denk bodies or fibrosis", props: { ballooning: true, mallory: true, fibrosis: true }, alt: "Fat droplets and a ballooned cell holding dark irregular clumps, with thick scar strands around nearby cells." },
+];
+---
+<figure>
+  <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+    {types.map((t) => (
+      <div>
+        <LiverPanel {...t.props} alt={t.alt} />
+        <p class="small mt-2 mb-0"><strong>Type {t.n}</strong><br />{t.name}</p>
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    Schematic, not a micrograph and not to scale. Open circles are fat, violet dots immune cells, the large outlined cell
+    a ballooned hepatocyte, solid irregular clumps Mallory-Denk bodies and thick pink lines fibrosis. Type 4 needs only one of the last
+    two. Each panel shows only what defines the type.
+  </figcaption>
+</figure>

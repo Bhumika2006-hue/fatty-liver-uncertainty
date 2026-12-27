@@ -1,0 +1,48 @@
+---
+import { site, results } from "../lib/data";
+import { href } from "../lib/href";
+
+const measured = Object.values(results.experiments).some((e) => e.status === "reported");
+const links = [
+  ["/", "Home"], ["/background/", "Background"], ["/method/", "Method"], ["/demo/", "Demo"],
+  ["/results/", measured ? "Results" : "Plan"], ["/survey/", "Survey"], ["/reproducibility/", "Reproduce"], ["/about/", "About"],
+];
+const trim = (p: string) => p.replace(/\/+$/, "");
+const current = trim(Astro.url.pathname);
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand no-underline text-fg" href={href("/")}>{site.shortName}</a>
+    <div class="header-actions">
+      <button class="btn" type="button" id="theme" aria-label="Theme: switch between light and dark">Theme</button>
+      <button class="btn nav-toggle" type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+    <nav id="nav" aria-label="Main" class="basis-full">
+      {links.map(([path, label]) => (
+        <a href={href(path)} aria-current={trim(href(path)) === current ? "page" : undefined}>{label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const menu = document.getElementById("menu")!;
+  const nav = document.getElementById("nav")!;
+  const setMenu = (open: boolean) => {
+    nav.dataset.open = String(open);
+    menu.setAttribute("aria-expanded", String(open));
+  };
+  menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  document.getElementById("theme")!.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch {}
+  });
+</script>

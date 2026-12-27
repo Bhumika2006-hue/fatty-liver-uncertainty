@@ -1,0 +1,22 @@
+---
+import { references } from "../lib/data";
+// showChecked states how much of each source was read to support the claim it is cited for
+interface Props { ids: string[]; showChecked?: boolean }
+const { showChecked = false } = Astro.props;
+const items = Astro.props.ids.map((id) => {
+  const found = references.find((r) => r.id === id);
+  if (!found) throw new Error(`data/references.json has no entry "${id}"`);
+  return found;
+});
+---
+<ol class="small muted list-decimal pl-6">
+  {items.map((r) => (
+    <li id={`ref-${r.id}`} class="mb-2">
+      {r.authors}. {r.title}. <em>{r.journal}</em>. {r.year}{r.volume && `;${r.volume}`}{r.pages && `:${r.pages}`}.
+      {r.doi && <a href={`https://doi.org/${r.doi}`}>doi:{r.doi}</a>}
+      {r.pmid && <> · <a href={`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`}>PMID {r.pmid}</a></>}
+      {r.checked === "unverified" && <span class="badge"> ? Unverified</span>}
+      {showChecked && r.checked !== "unverified" && <> · Checked against the {r.checked === "full-text" ? "full text" : "abstract"}</>}
+    </li>
+  ))}
+</ol>

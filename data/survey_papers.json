@@ -1,0 +1,807 @@
+{
+  "prisma": {
+    "status": "pending"
+  },
+  "papers": [
+    {
+      "id": "chen-2025-40478199",
+      "title": "Deep Learning Reveals Liver MRI Features Associated With PNPLA3 I148M in Steatotic Liver Disease",
+      "authors": [
+        "Chen Y",
+        "Laevens BPM",
+        "Lemainque T",
+        "Müller-Franzes GA",
+        "Seibel T",
+        "Dlugosch C",
+        "Clusmann J",
+        "Koop PH",
+        "Gong R",
+        "Liu Y",
+        "Jakhar N",
+        "Cao F",
+        "Schophaus S",
+        "Raju TB",
+        "Raptis AA",
+        "van Haag F",
+        "Joy J",
+        "Loomba R",
+        "Valenti L",
+        "Kather JN",
+        "Brinker TJ",
+        "Herzog M",
+        "Costa IG",
+        "Hernando D",
+        "Schneider KM",
+        "Truhn D",
+        "Schneider CV"
+      ],
+      "year": 2025,
+      "venue": "Liver international",
+      "doi": "10.1111/liv.70164",
+      "pmid": "40478199",
+      "url": null,
+      "conditions": [
+        "other"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "mri-pdff"
+      ],
+      "task": "Find MRI features linked to a genetic variant in steatotic liver disease",
+      "dataset": {
+        "name": "UK Biobank",
+        "availability": "on-request",
+        "patients": 45603
+      },
+      "validation": [
+        "internal-holdout",
+        "cross-validation"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": "Uses the term steatotic liver disease. Patient count is the genotyped cohort."
+    },
+    {
+      "id": "frey-2025-41144490",
+      "title": "Use of machine learning for early prediction of short-term mortality in veterans with metabolic dysfunction-associated steatotic liver disease",
+      "authors": [
+        "Frey LJ",
+        "Fuchs M",
+        "Ward RC",
+        "Gebregziabher M",
+        "Nasir AB",
+        "Natarajan Y",
+        "Schreiner A",
+        "Rockey DC",
+        "Syn WK"
+      ],
+      "year": 2025,
+      "venue": "PloS one",
+      "doi": "10.1371/journal.pone.0334715",
+      "pmid": "41144490",
+      "url": null,
+      "conditions": [
+        "MASLD"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "ehr-labs"
+      ],
+      "task": "Predict mortality from electronic health records",
+      "dataset": {
+        "name": "US veterans' health records",
+        "availability": "not-reported",
+        "patients": 16930
+      },
+      "validation": [
+        "internal-holdout"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": "Outcome prediction, not diagnosis."
+    },
+    {
+      "id": "huang-2025-40229697",
+      "title": "Machine learning-based disease risk stratification and prediction of metabolic dysfunction-associated fatty liver disease using vibration-controlled transient elastography: Result from NHANES 2021-2023",
+      "authors": [
+        "Huang L",
+        "Luo Y",
+        "Zhang L",
+        "Wu M",
+        "Hu L"
+      ],
+      "year": 2025,
+      "venue": "BMC gastroenterology",
+      "doi": "10.1186/s12876-025-03850-x",
+      "pmid": "40229697",
+      "url": null,
+      "conditions": [
+        "MAFLD"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "elastography",
+        "ehr-labs"
+      ],
+      "task": "Stratify disease risk from clinical data, with elastography labels",
+      "dataset": {
+        "name": "NHANES 2021-2023",
+        "availability": "public",
+        "patients": 4227
+      },
+      "validation": [
+        "internal-holdout",
+        "cross-validation"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "nasir-2025-40779568",
+      "title": "Liver MRI proton density fat fraction inference from contrast enhanced CT images using deep learning: A proof-of-concept study",
+      "authors": [
+        "Nasir M",
+        "Xu Y",
+        "Hasenstab K",
+        "Yechoor A",
+        "Dodhia R",
+        "Weeks WB",
+        "Ferres JL",
+        "Cunha GM"
+      ],
+      "year": 2025,
+      "venue": "PloS one",
+      "doi": "10.1371/journal.pone.0328867",
+      "pmid": "40779568",
+      "url": null,
+      "conditions": [
+        "MASLD"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "ct",
+        "mri-pdff"
+      ],
+      "task": "Infer MRI fat fraction from contrast CT",
+      "dataset": {
+        "name": null,
+        "availability": "not-reported",
+        "patients": 94
+      },
+      "validation": [
+        "internal-holdout"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": "Proof of concept."
+    },
+    {
+      "id": "marques-2024-39686106",
+      "title": "Ultrasound Versus Elastography in the Diagnosis of Hepatic Steatosis: Evaluation of Traditional Machine Learning Versus Deep Learning",
+      "authors": [
+        "Marques R",
+        "Santos J",
+        "André A",
+        "Silva J"
+      ],
+      "year": 2024,
+      "venue": "Sensors",
+      "doi": "10.3390/s24237568",
+      "pmid": "39686106",
+      "url": null,
+      "conditions": [
+        "other"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "ultrasound",
+        "elastography"
+      ],
+      "task": "Detect steatosis: classical machine learning compared with deep learning",
+      "dataset": {
+        "name": "Public B-mode fatty liver image set, plus a second set",
+        "availability": "public",
+        "patients": null
+      },
+      "validation": [
+        "internal-holdout"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": "Public access refers to the first image set."
+    },
+    {
+      "id": "zhang-2024-38796521",
+      "title": "Deep-learning segmentation to select liver parenchyma for categorizing hepatic steatosis on multinational chest CT",
+      "authors": [
+        "Zhang Z",
+        "Li G",
+        "Wang Z",
+        "Xia F",
+        "Zhao N",
+        "Nie H",
+        "Ye Z",
+        "Lin JS",
+        "Hui Y",
+        "Liu X"
+      ],
+      "year": 2024,
+      "venue": "Scientific reports",
+      "doi": "10.1038/s41598-024-62887-2",
+      "pmid": "38796521",
+      "url": null,
+      "conditions": [
+        "other"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "ct"
+      ],
+      "task": "Segment liver and classify steatosis on chest CT",
+      "dataset": {
+        "name": "Public CT collections",
+        "availability": "public",
+        "patients": 986
+      },
+      "validation": [
+        "internal-holdout",
+        "external"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "shih-2023-36426730",
+      "title": "Uncertainty-aware physics-driven deep learning network for free-breathing liver fat and R(2) * quantification using self-gated stack-of-radial MRI",
+      "authors": [
+        "Shih SF",
+        "Kafali SG",
+        "Calkins KL",
+        "Wu HH"
+      ],
+      "year": 2023,
+      "venue": "Magnetic resonance in medicine",
+      "doi": "10.1002/mrm.29525",
+      "pmid": "36426730",
+      "url": null,
+      "conditions": [
+        "NAFLD"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "mri-pdff"
+      ],
+      "task": "Quantify fat fraction from free-breathing MRI with uncertainty estimates",
+      "dataset": {
+        "name": null,
+        "availability": "not-reported",
+        "patients": 105
+      },
+      "validation": [
+        "internal-holdout"
+      ],
+      "calibrationReported": true,
+      "verified": false,
+      "notes": "Uncertainty scores are calibrated against quantification error."
+    },
+    {
+      "id": "torgersen-2023-37276449",
+      "title": "Performance of an automated deep learning algorithm to identify hepatic steatosis within noncontrast computed tomography scans among people with and without HIV",
+      "authors": [
+        "Torgersen J",
+        "Akers S",
+        "Huo Y",
+        "Terry JG",
+        "Carr JJ",
+        "Ruutiainen AT",
+        "Skanderson M",
+        "Levin W",
+        "Lim JK",
+        "Taddei TH",
+        "So-Armah K",
+        "Bhattacharya D",
+        "Rentsch CT",
+        "Shen L",
+        "Carr R",
+        "Shinohara RT",
+        "McClain M",
+        "Freiberg M",
+        "Justice AC",
+        "Lo Re V 3rd"
+      ],
+      "year": 2023,
+      "venue": "Pharmacoepidemiology and drug safety",
+      "doi": "10.1002/pds.5648",
+      "pmid": "37276449",
+      "url": null,
+      "conditions": [
+        "other"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "ct"
+      ],
+      "task": "Check an existing steatosis algorithm against radiologists",
+      "dataset": {
+        "name": "US Veterans Aging Cohort Study",
+        "availability": "private",
+        "patients": 120
+      },
+      "validation": [
+        "external"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": "Included people with and without HIV."
+    },
+    {
+      "id": "byra-2022-33749862",
+      "title": "Liver Fat Assessment in Multiview Sonography Using Transfer Learning With Convolutional Neural Networks",
+      "authors": [
+        "Byra M",
+        "Han A",
+        "Boehringer AS",
+        "Zhang YN",
+        "O'Brien WD Jr",
+        "Erdman JW Jr",
+        "Loomba R",
+        "Sirlin CB",
+        "Andre M"
+      ],
+      "year": 2022,
+      "venue": "Journal of ultrasound in medicine",
+      "doi": "10.1002/jum.15693",
+      "pmid": "33749862",
+      "url": null,
+      "conditions": [
+        "NAFLD"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "ultrasound"
+      ],
+      "task": "Estimate liver fat from four ultrasound views",
+      "dataset": {
+        "name": null,
+        "availability": "not-reported",
+        "patients": 135
+      },
+      "validation": [
+        "cross-validation"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "destrempes-2022-35085294",
+      "title": "Quantitative ultrasound, elastography, and machine learning for assessment of steatosis, inflammation, and fibrosis in chronic liver disease",
+      "authors": [
+        "Destrempes F",
+        "Gesnik M",
+        "Chayer B",
+        "Roy-Cardinal MH",
+        "Olivié D",
+        "Giard JM",
+        "Sebastiani G",
+        "Nguyen BN",
+        "Cloutier G",
+        "Tang A"
+      ],
+      "year": 2022,
+      "venue": "PloS one",
+      "doi": "10.1371/journal.pone.0262291",
+      "pmid": "35085294",
+      "url": null,
+      "conditions": [
+        "other"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "ultrasound",
+        "elastography"
+      ],
+      "task": "Classify steatosis grade, inflammation and fibrosis",
+      "dataset": {
+        "name": null,
+        "availability": "public",
+        "patients": 82
+      },
+      "validation": [
+        "cross-validation"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": "Chronic liver disease. Validated by leave-one-out bootstrap."
+    },
+    {
+      "id": "heinemann-2022-36357500",
+      "title": "Deep learning-based quantification of NAFLD/NASH progression in human liver biopsies",
+      "authors": [
+        "Heinemann F",
+        "Gross P",
+        "Zeveleva S",
+        "Qian HS",
+        "Hill J",
+        "Höfer A",
+        "Jonigk D",
+        "Diehl AM",
+        "Abdelmalek M",
+        "Lenter MC",
+        "Pullen SS",
+        "Guarnieri P",
+        "Stierstorfer B"
+      ],
+      "year": 2022,
+      "venue": "Scientific reports",
+      "doi": "10.1038/s41598-022-23905-3",
+      "pmid": "36357500",
+      "url": null,
+      "conditions": [
+        "NAFLD",
+        "NASH"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "histopathology"
+      ],
+      "task": "Score steatosis, inflammation, ballooning and fibrosis on biopsies",
+      "dataset": {
+        "name": "Study biopsy set (467 biopsies)",
+        "availability": "public",
+        "patients": null
+      },
+      "validation": [
+        "internal-holdout",
+        "cross-validation"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": "Reports lower agreement for inflammation and ballooning than for steatosis."
+    },
+    {
+      "id": "li-2022-35979264",
+      "title": "Accurate and generalizable quantitative scoring of liver steatosis from ultrasound images via scalable deep learning",
+      "authors": [
+        "Li B",
+        "Tai DI",
+        "Yan K",
+        "Chen YC",
+        "Chen CJ",
+        "Huang SF",
+        "Hsu TH",
+        "Yu WT",
+        "Xiao J",
+        "Le L",
+        "Harrison AP"
+      ],
+      "year": 2022,
+      "venue": "World journal of gastroenterology",
+      "doi": "10.3748/wjg.v28.i22.2494",
+      "pmid": "35979264",
+      "url": null,
+      "conditions": [
+        "other"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "ultrasound"
+      ],
+      "task": "Score steatosis from multi-view ultrasound",
+      "dataset": {
+        "name": null,
+        "availability": "private",
+        "patients": 3310
+      },
+      "validation": [
+        "internal-holdout"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "modanwal-2022-36309007",
+      "title": "Deep-learning-based hepatic fat assessment (DeHFt) on non-contrast chest CT and its association with disease severity in COVID-19 infections: A multi-site retrospective study",
+      "authors": [
+        "Modanwal G",
+        "Al-Kindi S",
+        "Walker J",
+        "Dhamdhere R",
+        "Yuan L",
+        "Ji M",
+        "Lu C",
+        "Fu P",
+        "Rajagopalan S",
+        "Madabhushi A"
+      ],
+      "year": 2022,
+      "venue": "EBioMedicine",
+      "doi": "10.1016/j.ebiom.2022.104315",
+      "pmid": "36309007",
+      "url": null,
+      "conditions": [
+        "other"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "ct"
+      ],
+      "task": "Measure liver fat on chest CT and relate it to COVID-19 severity",
+      "dataset": {
+        "name": null,
+        "availability": "on-request",
+        "patients": 2891
+      },
+      "validation": [
+        "internal-holdout",
+        "cross-validation"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": "Patients had COVID-19."
+    },
+    {
+      "id": "niu-2022-35654907",
+      "title": "Noninvasive proteomic biomarkers for alcohol-related liver disease",
+      "authors": [
+        "Niu L",
+        "Thiele M",
+        "Geyer PE",
+        "Rasmussen DN",
+        "Webel HE",
+        "Santos A",
+        "Gupta R",
+        "Meier F",
+        "Strauss M",
+        "Kjaergaard M",
+        "Lindvig K",
+        "Jacobsen S",
+        "Rasmussen S",
+        "Hansen T",
+        "Krag A",
+        "Mann M"
+      ],
+      "year": 2022,
+      "venue": "Nature medicine",
+      "doi": "10.1038/s41591-022-01850-y",
+      "pmid": "35654907",
+      "url": null,
+      "conditions": [
+        "ALD"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "ehr-labs"
+      ],
+      "task": "Diagnose and predict outcomes from blood proteins",
+      "dataset": {
+        "name": "GALA-ALD cohort",
+        "availability": "on-request",
+        "patients": 596
+      },
+      "validation": [
+        "cross-validation",
+        "external"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": "Also tested on a separate cohort."
+    },
+    {
+      "id": "noureddin-2022-35365931",
+      "title": "Predicting NAFLD prevalence in the United States using National Health and Nutrition Examination Survey 2017-2018 transient elastography data and application of machine learning",
+      "authors": [
+        "Noureddin M",
+        "Ntanios F",
+        "Malhotra D",
+        "Hoover K",
+        "Emir B",
+        "McLeod E",
+        "Alkhouri N"
+      ],
+      "year": 2022,
+      "venue": "Hepatology communications",
+      "doi": "10.1002/hep4.1935",
+      "pmid": "35365931",
+      "url": null,
+      "conditions": [
+        "NAFLD"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "elastography",
+        "ehr-labs"
+      ],
+      "task": "Identify NAFLD from clinical data, with elastography labels",
+      "dataset": {
+        "name": "NHANES 2017-2018",
+        "availability": "public",
+        "patients": 4471
+      },
+      "validation": [
+        "internal-holdout",
+        "cross-validation"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "taylorweiner-2021-33570776",
+      "title": "A Machine Learning Approach Enables Quantitative Measurement of Liver Histology and Disease Monitoring in NASH",
+      "authors": [
+        "Taylor-Weiner A",
+        "Pokkalla H",
+        "Han L",
+        "Jia C",
+        "Huss R",
+        "Chung C",
+        "Elliott H",
+        "Glass B",
+        "Pethia K",
+        "Carrasco-Zevallos O",
+        "Shukla C",
+        "Khettry U",
+        "Najarian R",
+        "Taliano R",
+        "Subramanian GM",
+        "Myers RP",
+        "Wapinski I",
+        "Khosla A",
+        "Resnick M",
+        "Montalto MC",
+        "Anstee QM",
+        "Wong VW",
+        "Trauner M",
+        "Lawitz EJ",
+        "Harrison SA",
+        "Okanoue T",
+        "Romero-Gomez M",
+        "Goodman Z",
+        "Loomba R",
+        "Beck AH",
+        "Younossi ZM"
+      ],
+      "year": 2021,
+      "venue": "Hepatology",
+      "doi": "10.1002/hep.31750",
+      "pmid": "33570776",
+      "url": null,
+      "conditions": [
+        "NASH"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "histopathology"
+      ],
+      "task": "Quantify histological features and track disease change",
+      "dataset": {
+        "name": "STELLAR-3 and STELLAR-4 trials",
+        "availability": "not-reported",
+        "patients": null
+      },
+      "validation": [
+        "internal-holdout"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "chen-2020-33286775",
+      "title": "Clinical Value of Information Entropy Compared with Deep Learning for Ultrasound Grading of Hepatic Steatosis",
+      "authors": [
+        "Chen JR",
+        "Chao YP",
+        "Tsai YW",
+        "Chan HJ",
+        "Wan YL",
+        "Tai DI",
+        "Tsui PH"
+      ],
+      "year": 2020,
+      "venue": "Entropy",
+      "doi": "10.3390/e22091006",
+      "pmid": "33286775",
+      "url": null,
+      "conditions": [
+        "other"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "ultrasound"
+      ],
+      "task": "Grade steatosis: entropy imaging compared with a deep network",
+      "dataset": {
+        "name": null,
+        "availability": "not-reported",
+        "patients": 205
+      },
+      "validation": [
+        "internal-holdout",
+        "cross-validation"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": "Patients had chronic hepatitis B or C."
+    },
+    {
+      "id": "roy-2020-32661341",
+      "title": "Deep-learning-based accurate hepatic steatosis quantification for histological assessment of liver biopsies",
+      "authors": [
+        "Roy M",
+        "Wang F",
+        "Vo H",
+        "Teng D",
+        "Teodoro G",
+        "Farris AB",
+        "Castillo-Leon E",
+        "Vos MB",
+        "Kong J"
+      ],
+      "year": 2020,
+      "venue": "Laboratory investigation",
+      "doi": "10.1038/s41374-020-0463-y",
+      "pmid": "32661341",
+      "url": null,
+      "conditions": [
+        "NAFLD"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "histopathology"
+      ],
+      "task": "Quantify steatosis droplets on whole-slide images",
+      "dataset": {
+        "name": null,
+        "availability": "public",
+        "patients": 36
+      },
+      "validation": [
+        "internal-holdout",
+        "cross-validation"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "brattain-2018-30440285",
+      "title": "Objective Liver Fibrosis Estimation from Shear Wave Elastography",
+      "authors": [
+        "Brattain LJ",
+        "Telfer BA",
+        "Dhyani M",
+        "Grajo JR",
+        "Samir AE"
+      ],
+      "year": 2018,
+      "venue": "IEEE EMBC (conference proceedings)",
+      "doi": "10.1109/EMBC.2018.8513011",
+      "pmid": "30440285",
+      "url": null,
+      "conditions": [
+        "NAFLD"
+      ],
+      "matteoniTypes": [],
+      "modalities": [
+        "elastography"
+      ],
+      "task": "Estimate fibrosis from single shear wave elastography images",
+      "dataset": {
+        "name": null,
+        "availability": "not-reported",
+        "patients": 328
+      },
+      "validation": [
+        "cross-validation"
+      ],
+      "calibrationReported": false,
+      "verified": false,
+      "notes": ""
+    }
+  ]
+}

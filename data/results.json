@@ -1,0 +1,11 @@
+{
+  "meta": { "dataset": null, "modelVersion": null, "ciLevel": null },
+  "methods": [{ "id": "ordinal-conformal", "label": "Ordinal conformal (ours)", "series": 1 }],
+  "experiments": {
+    "coverage": { "status": "pending", "data": [] },
+    "setSize": { "status": "pending", "data": [] },
+    "abstention": { "status": "pending", "data": [] },
+    "calibration": { "status": "pending", "data": [] },
+    "subgroups": { "status": "pending", "data": [] }
+  }
+}

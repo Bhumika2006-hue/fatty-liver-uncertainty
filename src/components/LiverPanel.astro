@@ -1,0 +1,57 @@
+---
+// One original schematic of liver cells (not a micrograph). Used by the Home and Background figures.
+interface Props {
+  alt: string;
+  inflammation?: boolean;
+  ballooning?: boolean;
+  mallory?: boolean;
+  fibrosis?: boolean;
+}
+const { alt, inflammation, ballooning, mallory, fibrosis } = Astro.props;
+const R = 30;
+const hex = (cx: number, cy: number) =>
+  Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 180) * (60 * i - 30);
+    return `${(cx + R * Math.cos(a)).toFixed(1)},${(cy + R * Math.sin(a)).toFixed(1)}`;
+  }).join(" ");
+const cells = [0, 1, 2, 3].flatMap((row) =>
+  [0, 1, 2, 3, 4].map((col) => ({ x: col * 52 + (row % 2 ? 26 : 0) + 14, y: row * 45 + 22 })),
+);
+const fat = [[66, 22, 14], [170, 24, 11], [44, 112, 13], [198, 112, 15], [92, 157, 10], [222, 66, 9]];
+const immune = [[124, 82], [135, 77], [141, 89], [129, 93], [118, 92], [134, 85], [123, 73]];
+const scarred = [[196, 67], [222, 112], [170, 157], [40, 67], [66, 112]]; // cells ringed by scar strands
+---
+<svg viewBox="0 0 248 180" role="img" aria-label={alt} class="w-full h-auto rounded-md border border-line bg-surface">
+  <g style="fill: var(--accent-soft); stroke: var(--control)" stroke-width="1">
+    {cells.map((c) => <polygon points={hex(c.x, c.y)} />)}
+  </g>
+  {fibrosis && (
+    <g style="fill: none; stroke: var(--series-4)" stroke-width="4.5" stroke-linejoin="round">
+      {scarred.map(([x, y]) => <polygon points={hex(x!, y!)} />)}
+    </g>
+  )}
+  <g style="fill: var(--muted)">
+    {cells.map((c, i) => i % 3 !== 1 && <circle cx={c.x + 7} cy={c.y + 8} r="4.5" />)}
+  </g>
+  <g style="fill: var(--surface); stroke: var(--control)" stroke-width="1.5">
+    {fat.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}
+  </g>
+  {inflammation && (
+    <g style="fill: var(--series-3); stroke: var(--surface)" stroke-width="1">
+      {immune.map(([x, y]) => <circle cx={x} cy={y} r="6" />)}
+    </g>
+  )}
+  {ballooning && (
+    <g>
+      <path d="M126 45 C158 44 176 66 172 92 C170 120 148 134 122 130 C94 129 78 108 82 84 C83 60 100 46 126 45 Z"
+        style="fill: var(--surface); stroke: var(--warn-line)" stroke-width="3" />
+      <path d="M100 76 q10 6 4 16 M142 66 q-8 10 4 17 M112 112 q12 -8 22 2 M152 98 q-10 3 -8 15 M108 58 q8 9 18 3"
+        style="fill: none; stroke: var(--control)" stroke-width="1.5" />
+      <circle cx="128" cy="88" r="7" style="fill: var(--muted)" />
+    </g>
+  )}
+  {mallory && (
+    <path d="M103 98 q6 -7 13 -1 q9 -3 7 6 q4 9 -7 8 q-6 7 -11 -1 q-9 -3 -2 -12 Z M141 108 q9 -6 11 2 q-1 9 -9 7 q-8 -1 -2 -9 Z"
+      style="fill: var(--text)" />
+  )}
+</svg>

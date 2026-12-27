@@ -1,0 +1,11 @@
+---
+// Maths is rendered when the site is built, so the reader downloads no maths library.
+import katex from "katex";
+interface Props { tex: string; label?: string }
+const { tex, label } = Astro.props;
+const display = Boolean(label);
+const html = katex.renderToString(tex, { displayMode: display, throwOnError: true });
+---
+{display
+  ? <div class="math-block" tabindex="0" role="group" aria-label={label} set:html={html} />
+  : <Fragment set:html={html} />}

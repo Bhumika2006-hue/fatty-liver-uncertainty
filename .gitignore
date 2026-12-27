@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+# never commit patient or training data
+datasets/
+*.svs
+*.ndpi
+*.dcm
+*.tif
+*.tiff
+__pycache__/
+.claude/

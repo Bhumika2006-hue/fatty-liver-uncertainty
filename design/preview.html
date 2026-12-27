@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system preview</title>
+  <!-- Preview only. The site will self-host these two fonts. -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/styles/tokens.css">
+  <link rel="stylesheet" href="../src/styles/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <span class="brand">[Project short name]</span>
+      <nav aria-label="Main" id="nav">
+        <a href="#main" aria-current="page">Home</a><a href="#type">Background</a><a href="#colour">Method</a>
+        <a href="#demo">Demo</a><a href="#charts">Results</a><a href="#survey">Survey</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn" type="button" id="theme">Dark mode</button>
+        <button class="btn nav-toggle" type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section style="padding-block: var(--space-12)">
+      <h1>Knowing When Not to Call It</h1>
+      <p>Instead of forcing one type, the model returns a calibrated set of types and defers to a clinician when unsure.</p>
+      <div class="notice" role="note">
+        <span aria-hidden="true">⚠</span>
+        <p><strong>Research prototype.</strong> Not a medical device. Not for diagnosis.</p>
+      </div>
+      <div class="row" style="margin-top: var(--space-6)">
+        <a class="btn btn-primary" href="#demo">Primary action</a>
+        <a class="btn" href="#main">Secondary</a>
+        <span class="btn" role="link" aria-disabled="true">arXiv: coming soon</span>
+        <span class="badge">⚠ Stub model</span>
+        <span class="badge">? Unverified</span>
+      </div>
+    </section>
+
+    <section class="section" id="type">
+      <h2>Type scale</h2>
+      <h1>Heading 1, Source Serif 4</h1>
+      <h2>Heading 2, section title</h2>
+      <h3>Heading 3, subsection</h3>
+      <p>Body text is Inter at 17 px with a line height of 1.65 and a line length capped near 68 characters. A <a href="#type">text link looks like this</a>.</p>
+      <p class="small muted">Small muted text, used for captions, metadata and footers.</p>
+    </section>
+
+    <section class="section" id="colour">
+      <h2>Colour</h2>
+      <h3>Fatty liver types (ordered, one hue)</h3>
+      <div class="row">
+        <span class="chip"><span class="swatch" style="background: var(--type-1)"></span>Type 1</span>
+        <span class="chip"><span class="swatch" style="background: var(--type-2)"></span>Type 2</span>
+        <span class="chip"><span class="swatch" style="background: var(--type-3)"></span>Type 3</span>
+        <span class="chip"><span class="swatch" style="background: var(--type-4)"></span>Type 4</span>
+      </div>
+      <h3 style="margin-top: var(--space-6)">Chart series (fixed order)</h3>
+      <div class="row">
+        <span class="chip"><span class="swatch" style="background: var(--series-1)"></span>1 · Our method</span>
+        <span class="chip"><span class="swatch" style="background: var(--series-2)"></span>2 · Baseline A</span>
+        <span class="chip"><span class="swatch" style="background: var(--series-3)"></span>3 · Baseline B</span>
+        <span class="chip"><span class="swatch" style="background: var(--series-4)"></span>4 · Baseline C</span>
+      </div>
+      <h3 style="margin-top: var(--space-6)">Heatmap steps (paper count, none to most)</h3>
+      <div class="ramp">
+        <span style="background: var(--heat-0); color: var(--heat-low-ink)">none</span>
+        <span style="background: var(--heat-1); color: var(--heat-low-ink)">step 1</span>
+        <span style="background: var(--heat-2); color: var(--heat-low-ink)">step 2</span>
+        <span style="background: var(--heat-3); color: var(--heat-low-ink)">step 3</span>
+        <span style="background: var(--heat-4); color: var(--heat-high-ink)">step 4</span>
+        <span style="background: var(--heat-5); color: var(--heat-high-ink)">step 5</span>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <h2>Demo components</h2>
+      <p><span class="badge">⚠ Layout illustration only, not model output</span></p>
+      <div class="grid">
+        <div class="card">
+          <h3>Input</h3>
+          <div class="pending" style="min-height: 9rem"><strong>Drop an image here</strong><button class="btn" type="button">Browse files</button></div>
+          <p style="margin-top: var(--space-4)"><label for="cov">Coverage target: <output id="covOut" for="cov">90%</output></label>
+          <input id="cov" type="range" min="80" max="99" value="90"></p>
+          <div class="row"><button class="btn btn-primary" type="button">Run</button><button class="btn" type="button">Clear</button></div>
+        </div>
+        <div class="card">
+          <h3>Prediction set</h3>
+          <div class="set">{ <span class="chip"><span class="swatch" style="background: var(--type-2)"></span>Type 2</span>, <span class="chip"><span class="swatch" style="background: var(--type-3)"></span>Type 3</span> }</div>
+          <div class="notice" style="margin-block: var(--space-4)"><span aria-hidden="true">⚠</span><p><strong>Defer to a clinician.</strong> More than one type remains plausible.</p></div>
+          <div class="prob"><span>Type 1</span><span class="prob-track"><span class="prob-bar" style="width: 8%"></span></span><span>p = —</span></div>
+          <div class="prob" data-in-set="true"><span>Type 2</span><span class="prob-track"><span class="prob-bar" style="width: 70%"></span></span><span>p = — · in set</span></div>
+          <div class="prob" data-in-set="true"><span>Type 3</span><span class="prob-track"><span class="prob-bar" style="width: 58%"></span></span><span>p = — · in set</span></div>
+          <div class="prob"><span>Type 4</span><span class="prob-track"><span class="prob-bar" style="width: 12%"></span></span><span>p = —</span></div>
+          <p class="small muted">Bar lengths are decorative and carry no values.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="charts">
+      <h2>Chart frame</h2>
+      <figure class="card">
+        <h3>Empirical coverage vs coverage target</h3>
+        <div class="pending"><strong>Pending experiment</strong><span class="small">y: empirical coverage (%) · x: coverage target (%)</span></div>
+        <figcaption>Every chart has a title, axis units, a table view and a data download.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="survey">
+      <h2>Table and filters</h2>
+      <div class="grid" style="margin-bottom: var(--space-4)">
+        <p><label for="q">Search</label><input id="q" type="search" placeholder="Title, author, keyword"></p>
+        <p><label for="m">Modality</label><select id="m"><option>All modalities</option><option>Ultrasound</option><option>CT</option><option>MRI-PDFF</option><option>Elastography</option><option>Histopathology</option><option>EHR / labs</option></select></p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Title</th><th scope="col">Year</th><th scope="col">Modality</th><th scope="col">Calibration reported</th><th scope="col">DOI / PMID</th></tr></thead>
+          <tbody><tr><td>[Paper title] <span class="badge">? Unverified</span></td><td>[year]</td><td>[modality]</td><td>[yes / no]</td><td>[identifier]</td></tr></tbody>
+        </table>
+      </div>
+      <h3 style="margin-top: var(--space-8)">Citation block</h3>
+      <pre id="bib">@unpublished{placeholder,
+  title  = {Knowing When Not to Call It},
+  author = {[Authors]},
+  note   = {[Status]}
+}</pre>
+      <p style="margin-top: var(--space-3)"><button class="btn" type="button" id="copy">Copy BibTeX</button> <span class="small muted" id="copied" role="status"></span></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Code: [licence] · Text and figures: [licence] · Research prototype, not a medical device · Last updated: [build date]</div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    root.classList.add("js");
+    const menu = document.getElementById("menu");
+    const nav = document.getElementById("nav");
+    function setMenu(open) {
+      nav.dataset.open = open;
+      menu.setAttribute("aria-expanded", open);
+    }
+    menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") { setMenu(false); menu.focus(); }
+    });
+    const themeButton = document.getElementById("theme");
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+      try { localStorage.setItem("theme", theme); } catch {}
+    }
+    let saved;
+    try { saved = localStorage.getItem("theme"); } catch {}
+    setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    themeButton.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+    document.getElementById("cov").addEventListener("input", (e) => {
+      document.getElementById("covOut").textContent = e.target.value + "%";
+    });
+    document.getElementById("copy").addEventListener("click", async () => {
+      const status = document.getElementById("copied");
+      try {
+        await navigator.clipboard.writeText(document.getElementById("bib").textContent);
+        status.textContent = "Copied";
+      } catch {
+        status.textContent = "Copy failed, select the text instead";
+      }
+    });
+  </script>
+</body>
+</html>

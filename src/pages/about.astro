@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/data";
+
+const people = [...site.authors.map((p) => ({ ...p, role: "Author" })), ...(site.supervisor ? [{ ...site.supervisor, role: "Supervisor" }] : [])];
+---
+<Base title="About" description="The people behind the project, acknowledgements and contact.">
+  <section class="py-12">
+    <h1>About</h1>
+    <p class="text-lg">A student research project on saying when a fatty liver type is uncertain.</p>
+  </section>
+
+  <section class="section" aria-labelledby="team-h">
+    <h2 id="team-h">Who is behind it</h2>
+    <div class="people">
+      {people.map((p) => (
+        <div class="card">
+          <p class="small muted mb-1">{p.role}</p>
+          <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+          {p.affiliation && <p class="mb-0">{p.affiliation}</p>}
+          {p.orcid && <p class="small mb-0"><a href={`https://orcid.org/${p.orcid}`}>ORCID {p.orcid}</a></p>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {site.acknowledgements.length > 0 && (
+    <section class="section" aria-labelledby="ack-h">
+      <h2 id="ack-h">Acknowledgements</h2>
+      <ul class="list-disc pl-6">{site.acknowledgements.map((a) => <li>{a}</li>)}</ul>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    {site.contactEmail && (
+      <>
+        <p>Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>, or use the form. It opens your own email program; this site does not receive or store what you type.</p>
+        <form class="contact" id="contact" data-to={site.contactEmail}>
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" required />
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+          <p><button class="btn btn-primary" type="submit">Open in email program</button></p>
+        </form>
+        <p class="small muted">Please do not send patient information. This project cannot give medical advice.</p>
+      </>
+    )}
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const query = `subject=${encodeURIComponent(String(data.get("subject")))}&body=${encodeURIComponent(String(data.get("message")))}`;
+    location.href = `mailto:${form.dataset.to}?${query}`;
+  });
+</script>

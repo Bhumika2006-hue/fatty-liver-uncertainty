@@ -1,0 +1,8 @@
+---
+// Numbered citation marker. `list` is the page's reference order.
+interface Props { list: string[]; id: string }
+const { list, id } = Astro.props;
+const n = list.indexOf(id) + 1;
+if (!n) throw new Error(`"${id}" is not in this page's reference list`);
+---
+<sup><a href={`#ref-${id}`} aria-label={`Reference ${n}`}>[{n}]</a></sup>

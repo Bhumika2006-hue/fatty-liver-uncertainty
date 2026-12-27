@@ -1,0 +1,92 @@
+---
+import Base from "../layouts/Base.astro";
+import Disclaimer from "../components/Disclaimer.astro";
+import Experiment from "../components/Experiment.astro";
+import { site, results } from "../lib/data";
+import { href } from "../lib/href";
+import { spaceAppUrl } from "../lib/space";
+
+const space = site.links.space;
+const app = space ? spaceAppUrl(space) : null;
+const hasCalibration = results.experiments.calibration.status === "reported";
+---
+<Base title="Live demo" description="Upload an image and see a set of possible fatty liver types, with a flag to defer. Research prototype.">
+  <section class="py-12">
+    <h1>Live demo</h1>
+    <p class="text-lg">Upload an image, choose a coverage target, and see which types stay possible.</p>
+    <Disclaimer />
+    {site.demo.modelIsStub && (
+      <div class="notice mt-4" role="note">
+        <span aria-hidden="true">⚠</span>
+        <p><strong>Stub model: the outputs are not real.</strong> No model has been trained yet. The demo makes its numbers
+        from a fingerprint of your file, so they say nothing about the image.</p>
+      </div>
+    )}
+    <h2 class="!text-xl mt-8">Your image</h2>
+    <p>
+      It is sent to the Hugging Face server that runs the demo, held in a temporary file while it is read, then deleted.
+      An upload that is never processed is removed within about five minutes. This project does not keep it, log it or
+      train on it. Hugging Face's own
+      <a href="https://huggingface.co/privacy">privacy policy</a> covers its servers.
+      <strong>Do not upload images that identify a patient.</strong>
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="run-h">
+    <h2 id="run-h">Try it</h2>
+    {app ? (
+      <>
+        <p>The demo runs on Hugging Face's free tier. If it has been idle it can take a minute to wake.</p>
+        <p class="row">
+          <button class="btn btn-primary js-only" type="button" id="load-demo" data-src={app}>Load the demo here</button>
+          <a class="btn" href={space}>Open on Hugging Face</a>
+        </p>
+        <div id="demo-frame"></div>
+        <p class="small muted">
+          Nothing from Hugging Face loads until you press the button. Without signing in, visitors share a small daily
+          GPU allowance; if it is used up, try again tomorrow or sign in to Hugging Face.
+        </p>
+      </>
+    ) : (
+      <div class="card">
+        <p><span class="badge">⚠ Not deployed yet</span></p>
+        <p class="mb-0">The demo app is written but not yet online. It will appear here once it is published as a Hugging Face Space.</p>
+      </div>
+    )}
+    <p class="small muted mt-4">Use any picture that is not a patient image.</p>
+  </section>
+
+  <section class="section" aria-labelledby="read-h">
+    <h2 id="read-h">Reading the output</h2>
+    <dl>
+      <div class="term"><dt>Prediction set</dt><dd>The types still considered possible. Neighbouring types only, because the types are ordered.</dd></div>
+      <div class="term"><dt>Coverage target</dt><dd>How often the set should contain the true type, on average over many cases. A higher target gives a set of the same size or larger.</dd></div>
+      <div class="term"><dt>Defer to a clinician</dt><dd>Shown when more than one type is in the set.</dd></div>
+      <div class="term"><dt>Probabilities</dt><dd>The model's estimate for each type. A high number is not proof.</dd></div>
+    </dl>
+    <p class="mt-4"><a href={href("/method/")}>How the sets are built</a></p>
+  </section>
+
+  {hasCalibration && (
+    <section class="section" aria-labelledby="rel-h">
+      <h2 id="rel-h">Reliability diagram</h2>
+      <p>This comes from the held-out test set, never from your upload.</p>
+      <Experiment name="calibration" title="Calibration"
+        reading="Whether stated confidence matches how often the model is right. The dashed line is perfect." />
+    </section>
+  )}
+</Base>
+
+<script>
+  document.querySelector<HTMLButtonElement>("#load-demo")?.addEventListener("click", (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    const frame = document.createElement("iframe");
+    frame.src = button.dataset.src!;
+    frame.title = "Fatty liver type demo (Hugging Face Space)";
+    frame.className = "demo-frame";
+    frame.referrerPolicy = "no-referrer";
+    document.querySelector("#demo-frame")!.replaceChildren(frame);
+    button.remove();
+    frame.focus();
+  });
+</script>

@@ -1,0 +1,33 @@
+---
+import Cite from "./Cite.astro";
+interface Props { refs: string[] }
+const { refs } = Astro.props;
+const branches = [
+  ["MASLD", "Metabolic dysfunction-associated: at least one cardiometabolic risk factor and no other discernible cause. With steatohepatitis it is called MASH."],
+  ["MetALD", "MASLD with more alcohol: 140-350 g a week for women, 210-420 g for men."],
+  ["ALD", "Alcohol-related liver disease."],
+  ["Other specific causes", "For example drug-induced or single-gene (monogenic) disease."],
+  ["Cryptogenic", "No cardiometabolic risk factor and no known cause."],
+];
+const names = [
+  ["NAFLD, NASH", "The older terms. MASLD and MASH replaced them in 2023. The definitions are not identical: MASLD requires a cardiometabolic risk factor.", "rinella-2023"],
+  ["MAFLD", "A 2020 proposal: fat in the liver plus overweight or obesity, type 2 diabetes, or other metabolic dysregulation.", "eslam-2020"],
+  ["Matteoni types 1-4", "Biopsy subtypes within NAFLD.", "pagadala-2012"],
+];
+---
+<figure class="taxonomy">
+  <p class="root"><strong>Steatotic liver disease (SLD)</strong><br /><span class="small">Fat in the liver, found on biopsy or imaging</span></p>
+  <ul>
+    {branches.map(([name, note]) => <li><strong>{name}</strong><span>{note}</span></li>)}
+  </ul>
+  <figcaption>Categories from the 2023 multisociety consensus, redrawn.<Cite list={refs} id="rinella-2023" /></figcaption>
+</figure>
+<h3 class="mt-8">Other names you will meet</h3>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Name</th><th scope="col">How it relates</th></tr></thead>
+    <tbody>
+      {names.map(([name, note, ref]) => <tr><th scope="row">{name}</th><td>{note}<Cite list={refs} id={ref!} /></td></tr>)}
+    </tbody>
+  </table>
+</div>

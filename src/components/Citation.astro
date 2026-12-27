@@ -1,0 +1,27 @@
+---
+interface Props { id: string; heading: string; entry: string }
+const { id, heading, entry } = Astro.props;
+---
+<div class="mt-6">
+  <h3>{heading}</h3>
+  <pre id={id} tabindex="0">{entry}</pre>
+  <p class="row mt-3">
+    <button class="btn" type="button" data-copy={id}>Copy BibTeX</button>
+    <span class="small muted" role="status" id={`${id}-status`}></span>
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("button[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const id = button.dataset.copy!;
+      const status = document.getElementById(`${id}-status`)!;
+      try {
+        await navigator.clipboard.writeText(document.getElementById(id)!.textContent!);
+        status.textContent = "Copied";
+      } catch {
+        status.textContent = "Copy failed. Select the text instead.";
+      }
+    });
+  });
+</script>

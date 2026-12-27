@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro";
+import { href } from "../lib/href";
+---
+<Base title="Page not found" description="This page does not exist.">
+  <section class="py-16">
+    <h1>Page not found</h1>
+    <p><a href={href("/")}>Go to the home page</a></p>
+  </section>
+</Base>

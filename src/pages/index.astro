@@ -1,0 +1,150 @@
+---
+import Base from "../layouts/Base.astro";
+import Disclaimer from "../components/Disclaimer.astro";
+import TypeFigure from "../components/TypeFigure.astro";
+import Citation from "../components/Citation.astro";
+import Cite from "../components/Cite.astro";
+import ReferenceList from "../components/ReferenceList.astro";
+import { site, results } from "../lib/data";
+import { bibtex } from "../lib/bibtex";
+import { href } from "../lib/href";
+
+const { research, survey } = site.papers;
+const refs = ["pagadala-2012", "brunt-2022", "davison-2020"];
+const statusText = {
+  "in-preparation": "Manuscript in preparation", submitted: "Submitted for review",
+  preprint: "Preprint", published: "Published",
+};
+const status = (s: typeof research.status) => (s ? statusText[s] : null);
+const fileLink = (path: string | null) => (path && !/^https?:/.test(path) ? href(`/${path.replace(/^\//, "")}`) : path);
+const affiliations = [...new Set(site.authors.map((a) => a.affiliation).filter(Boolean))];
+const nothingMeasured = Object.values(results.experiments).every((e) => e.status === "pending");
+
+const links = [
+  ["Paper PDF", fileLink(research.pdf)], ["arXiv", research.arxiv], ["GitHub", site.links.github],
+  ["HF Space", site.links.space], ["Dataset", site.links.dataset],
+].flatMap(([label, url]) => (url ? [{ label: label!, url }] : [])); // only links that exist
+
+const byline = [
+  affiliations.join(" · "),
+  site.supervisor && `Supervisor: ${site.supervisor.name}`,
+  status(research.status),
+].filter(Boolean).join(" · ");
+
+const papers = [
+  { paper: research, kind: "Research paper", to: "/method/", cta: "How the method works" },
+  { paper: survey, kind: "Systematic review", to: "/survey/", cta: "Explore the starter paper list" },
+];
+
+// Structured data is published only once there are real authors to name.
+const jsonLd = site.authors.length
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [research, survey].map((p) => ({
+        "@type": "ScholarlyArticle",
+        headline: p.title,
+        author: site.authors.map((a) => ({
+          "@type": "Person", name: a.name,
+          affiliation: a.affiliation ? { "@type": "Organization", name: a.affiliation } : undefined,
+        })),
+        creativeWorkStatus: p.status ? statusText[p.status] : "In progress",
+        datePublished: p.status === "published" && p.year ? String(p.year) : undefined,
+        sameAs: p.doi ? `https://doi.org/${p.doi}` : (p.arxiv ?? undefined),
+      })),
+    }
+  : null;
+---
+<Base title={site.shortName} description={site.tagline} jsonLd={jsonLd}>
+  <section class="py-12">
+    <h1>{site.shortName}</h1>
+    <p class="font-serif text-xl muted">Uncertainty-aware, ordinal classification of fatty liver types 1-4 (Matteoni) with conformal prediction</p>
+    <p class="text-lg">{site.tagline}</p>
+    {site.authors.length > 0 && (
+      <p class="mb-1">
+        {site.authors.map((a, i) => (
+          <>{i > 0 && ", "}{a.url || a.orcid ? <a href={a.url ?? `https://orcid.org/${a.orcid}`}>{a.name}</a> : a.name}</>
+        ))}
+      </p>
+    )}
+    {byline && <p class="small muted">{byline}</p>}
+    {links.length > 0 && <div class="row mb-6">{links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}</div>}
+    <Disclaimer />
+    {nothingMeasured && (
+      <p class="small muted mt-4">This is research in progress with no measured results. Read the <a href={href("/results/")}>experiment plan</a>.</p>
+    )}
+  </section>
+
+  <section class="section" aria-labelledby="problem">
+    <h2 id="problem">The problem: one call that experts find hard</h2>
+    <div class="grid">
+      <div>
+        <p>
+          Matteoni's classification sorts non-alcoholic fatty liver disease on liver biopsy into four types. Types 1 and 2
+          are not counted as steatohepatitis (NASH); types 3 and 4 are.<Cite list={refs} id="pagadala-2012" />
+        </p>
+        <p>
+          Type 2 is fat with lobular inflammation. Type 3 is fat with <em>ballooning</em>: liver cells that are swollen and
+          damaged.<Cite list={refs} id="pagadala-2012" /> So the line between them turns on whether ballooned cells are there.
+        </p>
+        <p>
+          Specialists often disagree about that. Nine expert liver pathologists reading the same digitised slides agreed
+          poorly on whether ballooned cells were present (Fleiss κ = 0.197).<Cite list={refs} id="brunt-2022" />
+          In a trial with 339 patients, three pathologists reached κ = 0.52 on the ballooning grade, and only 0.33 on
+          lobular inflammation.<Cite list={refs} id="davison-2020" />
+        </p>
+        <p class="small muted">κ (kappa) measures agreement beyond chance: 1 is perfect, 0 is no better than chance.</p>
+      </div>
+      <TypeFigure />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="idea">
+    <h2 id="idea">The idea: say what is still possible, or say "ask a person"</h2>
+    <p><span class="badge">Illustration, not model output</span></p>
+    <div class="grid">
+      <div class="card">
+        <h3>A single label</h3>
+        <div class="set"><span class="chip">Type 3</span></div>
+        <p class="mt-4">Looks certain even when the model can barely tell type 2 from type 3.</p>
+      </div>
+      <div class="card">
+        <h3>A prediction set</h3>
+        <div class="set">{"{"}<span class="chip">Type 2</span>,<span class="chip">Type 3</span>{"}"}</div>
+        <p class="mt-4">Lists the types that remain plausible, sized to a chosen coverage target such as 90%.</p>
+      </div>
+      <div class="card">
+        <h3>Defer</h3>
+        <div class="set"><span class="chip">Ask a clinician</span></div>
+        <p class="mt-4">When the set is too ambiguous to act on, the case goes to a person.</p>
+      </div>
+    </div>
+    <p class="mt-6">
+      The coverage target is an average over many cases, not a promise about one patient, and it assumes new cases resemble
+      the ones used for calibration. <a href={href("/method/")}>Method</a>
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="papers">
+    <h2 id="papers">Two studies</h2>
+    <div class="grid">
+      {papers.map(({ paper, kind, to, cta }) => (
+        <article class="card">
+          <p class="small muted mb-2">{[kind, status(paper.status)].filter(Boolean).join(" · ")}</p>
+          <h3>{paper.title}</h3>
+          <p><a href={href(to)}>{cta}</a></p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="cite" aria-labelledby="cite-heading">
+    <h2 id="cite-heading">Cite this</h2>
+    <Citation id="bib-research" heading="Research paper" entry={bibtex(research, site.authors, "fattylivertypes")} />
+    <Citation id="bib-survey" heading="Systematic review" entry={bibtex(survey, site.authors, "fattyliverreview")} />
+  </section>
+
+  <section class="section" aria-labelledby="refs">
+    <h2 id="refs">References</h2>
+    <ReferenceList ids={refs} />
+  </section>
+</Base>

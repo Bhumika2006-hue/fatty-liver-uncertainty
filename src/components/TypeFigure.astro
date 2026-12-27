@@ -1,0 +1,19 @@
+---
+import LiverPanel from "./LiverPanel.astro";
+---
+<figure>
+  <div class="grid grid-cols-2 gap-3">
+    <div>
+      <LiverPanel inflammation alt="Schematic liver cells containing round fat droplets, with a small cluster of immune cells between them." />
+      <p class="small mt-2 mb-0"><strong>Type 2</strong><br />Fat and lobular inflammation</p>
+    </div>
+    <div>
+      <LiverPanel ballooning alt="Schematic liver cells containing round fat droplets, with one cell swollen, pale and larger than its neighbours." />
+      <p class="small mt-2 mb-0"><strong>Type 3</strong><br />Fat and ballooned liver cells</p>
+    </div>
+  </div>
+  <figcaption>
+    Schematic, not a micrograph. Open circles are fat, violet dots are immune cells, and the large outlined cell is a
+    ballooned hepatocyte. Each panel shows only what defines the type; real biopsies are messier.
+  </figcaption>
+</figure>

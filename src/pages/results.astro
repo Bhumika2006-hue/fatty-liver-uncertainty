@@ -1,0 +1,62 @@
+---
+// Until an experiment has numbers this page shows the plan for it; then its chart takes over.
+import Base from "../layouts/Base.astro";
+import Experiment from "../components/Experiment.astro";
+import ExperimentPlan from "../components/ExperimentPlan.astro";
+import ReferenceList from "../components/ReferenceList.astro";
+import Disclaimer from "../components/Disclaimer.astro";
+import { results } from "../lib/data";
+import { href } from "../lib/href";
+import type { ExperimentName } from "../lib/results";
+
+const refs = ["angelopoulos-2021", "brunt-2022"];
+const charts: { name: ExperimentName; title: string; reading: string; wide?: boolean }[] = [
+  { name: "coverage", title: "Coverage vs target", reading: "How often the set holds the true type. On the dashed line means on target; below it, the promise is not met." },
+  { name: "setSize", title: "Set size", reading: "How many types the sets hold. Smaller is more useful, as long as coverage holds." },
+  { name: "abstention", title: "Accuracy vs deferral", reading: "Accuracy on the cases the model did not defer, as it defers more of them." },
+  { name: "calibration", title: "Calibration", reading: "Whether stated confidence matches how often the model is right. The dashed line is perfect." },
+  { name: "subgroups", title: "Coverage per site or subgroup", reading: "Average coverage can hide a group that does worse. Small groups have wide intervals.", wide: true },
+];
+const done = charts.filter((c) => results.experiments[c.name].status === "reported");
+const planned = charts.filter((c) => results.experiments[c.name].status === "pending").map((c) => c.name);
+const updated = done.map((c) => { const e = results.experiments[c.name]; return e.status === "reported" ? e.provenance.date : ""; }).sort().at(-1);
+const title = done.length ? "Results" : "Experiment plan";
+---
+<Base title={title} description="What the project measures: coverage, set size, deferral and calibration of the prediction sets.">
+  <section class="py-12">
+    <h1>{title}</h1>
+    {done.length ? (
+      <>
+        <p class="text-lg">How often the sets contain the true type, how large they are, and what deferring buys.</p>
+        <p class="small muted">
+          Dataset: {results.meta.dataset}{results.meta.modelVersion && <> · Model {results.meta.modelVersion}</>} · Updated {updated}.
+          Every number is read from <a href={href("/results.json")}>results.json</a>, with the script, commit and data split
+          that produced it.
+        </p>
+      </>
+    ) : (
+      <>
+        <p class="text-lg">The experiments this project will run, and what each one has to show.</p>
+        <p>These have not been run yet, so this page holds no numbers. Each plan is replaced by its chart once it has.</p>
+      </>
+    )}
+  </section>
+
+  {done.length > 0 && (
+    <div class="results">
+      {done.map((c) => (
+        <div class={c.wide ? "wide" : undefined}>
+          <Experiment name={c.name} title={c.title} reading={c.reading} />
+        </div>
+      ))}
+    </div>
+  )}
+
+  {planned.length > 0 && <ExperimentPlan names={planned} refs={refs} />}
+
+  <section class="section" aria-labelledby="refs">
+    <h2 id="refs">References</h2>
+    <ReferenceList ids={refs} />
+    <div class="mt-6"><Disclaimer /></div>
+  </section>
+</Base>

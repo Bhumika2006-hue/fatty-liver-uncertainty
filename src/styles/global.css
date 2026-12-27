@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./components.css" layer(components);
+
+/* Tailwind colour utilities (bg-surface, text-muted, ...) follow the theme tokens. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}

@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import SurveyExplorer from "../components/SurveyExplorer";
+import PrismaFlow from "../components/PrismaFlow.astro";
+import Taxonomy from "../components/Taxonomy.astro";
+import Cite from "../components/Cite.astro";
+import ReferenceList from "../components/ReferenceList.astro";
+import { site, survey } from "../lib/data";
+import { href } from "../lib/href";
+
+const refs = ["page-2021", "rinella-2023", "eslam-2020", "pagadala-2012"];
+const n = survey.papers.length;
+const finished = survey.prisma.status === "reported";
+---
+<Base title="Survey explorer" description="Explore the papers in a systematic review of AI for fatty liver disease.">
+  <section class="py-12">
+    <h1>{site.papers.survey.title}</h1>
+    <p class="text-lg">
+      {finished ? "A systematic review" : "A planned systematic review, to be"} reported with PRISMA 2020,<Cite list={refs} id="page-2021" />
+      covering ultrasound, CT, MRI-PDFF, elastography, histopathology and health-record or laboratory data.
+    </p>
+    {!finished && (
+      <p>
+        Below is a <strong>starter list</strong> of real papers found on PubMed. It is not the review's set of included
+        studies: nothing has been formally screened or appraised.
+      </p>
+    )}
+    <p class="row">
+      <span>{n} {n === 1 ? "paper" : "papers"} listed.</span>
+      {n > 0 && <a href={href("/survey_papers.csv")} download>Download all (CSV)</a>}
+    </p>
+    <nav aria-label="On this page" class="row">
+      <a href="#papers">Papers</a><a href="#gaps">Gap map</a><a href={finished ? "#flow" : "#made"}>{finished ? "PRISMA flow" : "How the list was made"}</a><a href="#taxonomy">Taxonomy</a>
+    </nav>
+  </section>
+
+  <SurveyExplorer client:load papers={survey.papers} searchFinished={finished} />
+
+  {finished ? (
+    <section class="section" id="flow" aria-labelledby="flow-h">
+      <h2 id="flow-h">PRISMA flow</h2>
+      <PrismaFlow />
+    </section>
+  ) : (
+    <section class="section" id="made" aria-labelledby="made-h">
+      <h2 id="made-h">How the list was made</h2>
+      <ul class="list-disc pl-6" style="max-width: var(--measure)">
+        <li class="mb-2">PubMed was searched on 27 December 2026, for each kind of data and for alcohol-related liver disease, keeping free full-text results.</li>
+        <li class="mb-2">A small number of relevant original studies was picked from the top results. This was not a systematic selection.</li>
+        <li class="mb-2">Each paper's details come from its database record. Validation, data access and whether calibration is reported were filled in by searching its full text for key terms, with help from an AI assistant.</li>
+        <li class="mb-2">"Other" means the paper uses none of the listed disease names for its patients, for example it says only "hepatic steatosis".</li>
+        <li class="mb-2">The authors have not yet double-checked the entries, so read the paper before citing any of them.</li>
+      </ul>
+    </section>
+  )}
+
+  <section class="section" id="taxonomy" aria-labelledby="taxonomy-h">
+    <h2 id="taxonomy-h">Taxonomy: names and categories</h2>
+    <Taxonomy refs={refs} />
+  </section>
+
+  <section class="section" aria-labelledby="refs">
+    <h2 id="refs">References</h2>
+    <ReferenceList ids={refs} />
+  </section>
+</Base>

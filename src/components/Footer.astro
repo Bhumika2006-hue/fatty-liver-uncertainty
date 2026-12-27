@@ -1,0 +1,20 @@
+---
+import { site } from "../lib/data";
+import { href } from "../lib/href";
+const built = new Date().toISOString().slice(0, 10);
+const owners = site.authors.map((a) => a.name).join(", ");
+const licences = [site.licence.code && `Code: ${site.licence.code}`, site.licence.content && `Text and figures: ${site.licence.content}`].filter(Boolean).join(" · ");
+---
+<footer class="site-footer mt-16">
+  <div class="wrap">
+    <p class="row mb-2">
+      <a href={href("/#cite")}>Cite</a>
+      {site.links.github && <a href={site.links.github}>GitHub</a>}
+      {site.links.space && <a href={site.links.space}>HF Space</a>}
+      <a href={href("/about/")}>Contact</a>
+    </p>
+    {(licences || owners) && <p class="mb-1">{licences || `© ${built.slice(0, 4)} ${owners}`}</p>}
+    <p class="mb-1">Research prototype. Not a medical device. Not for diagnosis.</p>
+    <p class="mb-0">Last updated: <time datetime={built}>{built}</time></p>
+  </div>
+</footer>

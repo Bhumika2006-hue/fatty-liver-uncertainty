@@ -1,0 +1,54 @@
+---
+import { survey } from "../lib/data";
+import { prismaStages, wrap } from "../lib/survey";
+
+// Drawn narrow, so the text stays readable on a phone.
+const LINE = 15;
+const boxes = prismaStages(survey.prisma).reduce<{ rows: any[]; y: number }>(
+  (acc, s) => {
+    const main = s.main.flatMap((l) => wrap(l, 29));
+    const side = s.side.flatMap((l) => wrap(l, 27));
+    const mainH = main.length * LINE + 14;
+    const sideH = side.length ? side.length * LINE + 14 : 0;
+    acc.rows.push({ stage: s.stage, main, side, top: acc.y + 18, labelY: acc.y + 11, mainH, sideH });
+    acc.y += 18 + Math.max(mainH, sideH) + 14;
+    return acc;
+  },
+  { rows: [], y: 0 },
+);
+const description = prismaStages(survey.prisma)
+  .map((s) => `${s.stage}: ${[...s.main, ...s.side].join(", ")}.`).join(" ");
+---
+<figure>
+  <svg viewBox={`0 0 360 ${boxes.y}`} role="img" aria-labelledby="prisma-title prisma-desc" class="prisma">
+    <title id="prisma-title">PRISMA flow diagram</title>
+    <desc id="prisma-desc">{description}</desc>
+    <defs>
+      <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" style="fill: var(--muted)" />
+      </marker>
+    </defs>
+    {boxes.rows.map((row, i) => (
+      <g>
+        <text x="4" y={row.labelY} class="stage">{row.stage}</text>
+        <rect x="4" y={row.top} width="172" height={row.mainH} rx="6" />
+        {row.main.map((line: string, j: number) => <text x="12" y={row.top + 18 + j * LINE}>{line}</text>)}
+        {row.sideH > 0 && (
+          <>
+            <line x1="176" y1={row.top + 18} x2="194" y2={row.top + 18} marker-end="url(#arrow)" />
+            <rect x="196" y={row.top} width="160" height={row.sideH} rx="6" />
+            {row.side.map((line: string, j: number) => <text x="204" y={row.top + 18 + j * LINE}>{line}</text>)}
+          </>
+        )}
+        {i < boxes.rows.length - 1 && (
+          <line x1="100" y1={row.top + row.mainH} x2="100" y2={boxes.rows[i + 1].top - 2} marker-end="url(#arrow)" />
+        )}
+      </g>
+    ))}
+  </svg>
+  <figcaption>
+    Adapted from the PRISMA 2020 flow diagram, with all sources in one column.
+    {survey.prisma.status === "pending" && " Counts are pending until the search and screening are finished."}
+    {survey.prisma.status === "reported" && ` Search date: ${survey.prisma.searchDate}.`}
+  </figcaption>
+</figure>

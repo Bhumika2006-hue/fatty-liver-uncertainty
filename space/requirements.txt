@@ -1,0 +1,2 @@
+# Gradio and spaces are installed by Hugging Face (see sdk_version in README.md).
+pillow>=10

@@ -1,0 +1,48 @@
+{
+  "title": "Knowing When Not to Call It: Uncertainty-Aware, Ordinal Classification of Fatty Liver Types 1-4 (Matteoni) with Conformal Prediction",
+  "shortName": "Knowing When Not to Call It",
+  "tagline": "Instead of forcing one type, the model is designed to return a calibrated set of types and to defer to a clinician when unsure.",
+  "authors": [
+    {
+      "name": "Bhumika Tewari",
+      "affiliation": "Department of Information Technology, RCC Institute of Information Technology, Kolkata",
+      "orcid": null,
+      "url": null
+    }
+  ],
+  "supervisor": null,
+  "contactEmail": "bhumikatewariit@gmail.com",
+  "licence": {
+    "code": null,
+    "content": null
+  },
+  "demo": {
+    "modelIsStub": true
+  },
+  "acknowledgements": [],
+  "links": {
+    "github": null,
+    "space": null,
+    "dataset": null
+  },
+  "papers": {
+    "research": {
+      "title": "Knowing When Not to Call It: Uncertainty-Aware, Ordinal Classification of Fatty Liver Types 1-4 (Matteoni) with Conformal Prediction",
+      "status": null,
+      "year": null,
+      "venue": null,
+      "doi": null,
+      "arxiv": null,
+      "pdf": null
+    },
+    "survey": {
+      "title": "AI for Fatty Liver Disease Across All Types: A Systematic Review",
+      "status": null,
+      "year": null,
+      "venue": null,
+      "doi": null,
+      "arxiv": null,
+      "pdf": null
+    }
+  }
+}

@@ -1,0 +1,28 @@
+---
+interface Props { stages: { id: string; name: string; note: string }[] }
+const { stages } = Astro.props;
+---
+<figure class="pipeline" aria-label="The pipeline in five stages">
+  <ol>
+    {stages.map((stage, i) => (
+      <li style={`--i: ${i}`}>
+        <a href={`#${stage.id}`}>
+          <span class="step">Stage {i + 1}</span>
+          <strong>{stage.name}</strong>
+          <span>{stage.note}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <button class="btn pipeline-toggle mt-4" type="button">Pause animation</button>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".pipeline").forEach((figure) => {
+    const button = figure.querySelector("button")!;
+    button.addEventListener("click", () => {
+      const paused = figure.toggleAttribute("data-paused");
+      button.textContent = paused ? "Play animation" : "Pause animation";
+    });
+  });
+</script>

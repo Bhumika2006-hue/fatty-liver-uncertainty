@@ -1,0 +1,57 @@
+---
+import ResultChart from "./ResultChart";
+import { results } from "../lib/data";
+import { href } from "../lib/href";
+import { ece, percent, type ExperimentName } from "../lib/results";
+
+// Render only for an experiment that has been reported.
+interface Props { name: ExperimentName; title: string; reading: string }
+const { name, title, reading } = Astro.props;
+const experiment = results.experiments[name];
+const reported = experiment.status === "reported" ? experiment : null;
+const label = (id: string) => results.methods.find((m) => m.id === id)!.label;
+const pc = (v: number) => `${percent(v)}%`;
+const interval = results.meta.ciLevel ? `${percent(results.meta.ciLevel)}% interval` : "Interval";
+
+// Every chart has the same numbers as a table.
+type Column = [string, (row: any) => string | number];
+const columns: Record<ExperimentName, Column[]> = {
+  coverage: [["Target", (r) => pc(r.target)], ["Coverage", (r) => pc(r.coverage)], [interval, (r) => `${pc(r.ciLow)} to ${pc(r.ciHigh)}`], ["Cases", (r) => r.n]],
+  setSize: [["Target", (r) => pc(r.target)], ["Mean size", (r) => r.meanSize], ["Share with 0 / 1 / 2 / 3 / 4 types", (r) => r.sizeShare.map(pc).join(" / ")]],
+  abstention: [["Deferred", (r) => pc(r.abstentionRate)], ["Accuracy on the rest", (r) => pc(r.accuracy)], ["Cases", (r) => r.n]],
+  calibration: [["Confidence bin", (r) => `${pc(r.binLow)} to ${pc(r.binHigh)}`], ["Mean confidence", (r) => pc(r.confidence)], ["Accuracy", (r) => pc(r.accuracy)], ["Cases", (r) => r.n]],
+  subgroups: [["Grouping", (r) => r.grouping], ["Group", (r) => r.group], ["Target", (r) => pc(r.target)], ["Coverage", (r) => pc(r.coverage)], [interval, (r) => `${pc(r.ciLow)} to ${pc(r.ciHigh)}`], ["Cases", (r) => r.n]],
+};
+const errors = name === "calibration" && reported
+  ? results.methods
+      .map((m) => [m.label, ece(results.experiments.calibration.data.filter((r) => r.method === m.id) as any)] as const)
+      .filter(([, value]) => value !== null)
+  : [];
+---
+<section class="card" id={name} aria-labelledby={`${name}-h`}>
+  <h2 class="!text-xl" id={`${name}-h`}>{title}</h2>
+  <p class="small muted">{reading}</p>
+  {reported && (
+    <>
+      <ResultChart client:visible kind={name} rows={reported.data} methods={results.methods} />
+      {errors.map(([method, value]) => <p class="small mt-3 mb-0">Expected calibration error, {method}: <strong>{value!.toFixed(3)}</strong></p>)}
+      <details class="small mt-4">
+        <summary>View as table</summary>
+        <div class="table-wrap mt-2" tabindex="0" role="group" aria-label={`${title}, table`}>
+          <table>
+            <thead><tr><th scope="col">Method</th>{columns[name].map(([head]) => <th scope="col">{head}</th>)}</tr></thead>
+            <tbody>
+              {reported.data.map((row: any) => (
+                <tr><th scope="row">{label(row.method)}</th>{columns[name].map(([, get]) => <td>{get(row)}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="small muted mt-3 mb-0">
+        <a href={href(`/results/${name}.csv`)} download>Download data (CSV)</a> · Produced by <code>{reported.provenance.script}</code>
+        at commit <code>{reported.provenance.commit.slice(0, 7)}</code> on {reported.provenance.date}, {reported.provenance.split} split.
+      </p>
+    </>
+  )}
+</section>

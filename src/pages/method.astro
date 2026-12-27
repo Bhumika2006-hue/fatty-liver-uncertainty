@@ -1,0 +1,201 @@
+---
+import "katex/dist/katex.min.css";
+import Base from "../layouts/Base.astro";
+import Pipeline from "../components/Pipeline.astro";
+import Tex from "../components/Tex.astro";
+import Cite from "../components/Cite.astro";
+import ReferenceList from "../components/ReferenceList.astro";
+import Disclaimer from "../components/Disclaimer.astro";
+import { results } from "../lib/data";
+import { href } from "../lib/href";
+import { minCalibrationSize, predictionSet, scores } from "../lib/conformal";
+
+const refs = ["cao-2020", "guo-2017", "angelopoulos-2021", "lu-2022", "barber-2021"];
+const nothingMeasured = Object.values(results.experiments).every((e) => e.status === "pending");
+
+const stages = [
+  { id: "data", name: "Data", note: "Labelled biopsy images, split by patient" },
+  { id: "model", name: "Model", note: "A probability for each of the four types" },
+  { id: "calibration", name: "Calibration", note: "Rescale over-confident probabilities" },
+  { id: "sets", name: "Conformal sets", note: "Keep the types that remain plausible" },
+  { id: "defer", name: "Act or defer", note: "One type: report it. More: ask a clinician" },
+];
+
+const splits = [
+  ["Training", "Fits the network."],
+  ["Tuning", "Chooses settings, including the temperature."],
+  ["Calibration", "Sets the threshold for the prediction sets. Nothing else."],
+  ["Test", "Measures coverage, set size and deferral. Used once."],
+];
+
+// Worked example: invented inputs, run through the same code the tests check.
+const probs = [0.05, 0.4, 0.45, 0.1];
+const qhat = 0.88;
+const exampleScores = scores(probs);
+const exampleSet = predictionSet(probs, qhat);
+const levels = [80, 90, 95, 99].map((level) => ({ level, n: minCalibrationSize((100 - level) / 100) }));
+---
+<Base title="Method" description="From a biopsy image to a calibrated set of fatty liver types, or a referral to a clinician.">
+  <section class="py-12">
+    <h1>Method</h1>
+    <p class="text-lg">How an image becomes a set of plausible types, or a referral to a clinician.</p>
+    <p><span class="badge">Proposed design</span></p>
+    <p class="small muted">
+      This is the planned method. {nothingMeasured && <>It has not been tested yet: see the <a href={href("/results/")}>experiment plan</a>.</>}
+    </p>
+    <Pipeline stages={stages} />
+  </section>
+
+  <section class="section" id="data" aria-labelledby="data-h">
+    <h2 id="data-h">1. Data</h2>
+    <p>
+      Each case is a liver biopsy image with a Matteoni type from 1 to 4 assigned by a pathologist. Collecting such a
+      dataset is the first step of the <a href={href("/results/")}>experiment plan</a>.
+    </p>
+    <p>Patients are split into four groups. No patient appears in more than one.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Split</th><th scope="col">What it is used for</th></tr></thead>
+        <tbody>{splits.map(([name, use]) => <tr><th scope="row">{name}</th><td>{use}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="model" aria-labelledby="model-h">
+    <h2 id="model-h">2. Model</h2>
+    <p>
+      The network gives a probability for each of the four types. We treat the types as an ordered scale, from fat alone
+      to ballooning with Mallory bodies or fibrosis, so mistaking type 1 for type 4 is worse than mistaking 2 for 3.
+      That ordering is a modelling assumption.
+    </p>
+    <p>
+      The network architecture will be chosen on the tuning split. One candidate for the output layer is CORAL, which keeps ordinal predictions
+      consistent with one another.<Cite list={refs} id="cao-2020" />
+    </p>
+  </section>
+
+  <section class="section" id="calibration" aria-labelledby="calibration-h">
+    <h2 id="calibration-h">3. Probability calibration</h2>
+    <p>
+      Modern neural networks are often poorly calibrated: a stated 90% may be right much less often than that.
+      Temperature scaling is a simple fix that divides the network's raw outputs <Tex tex="z_k" /> by one number
+      <Tex tex="T" />, chosen on the tuning split.<Cite list={refs} id="guo-2017" />
+    </p>
+    <Tex label="Temperature scaling formula" tex={String.raw`p_k(x) = \frac{\exp\big(z_k(x)/T\big)}{\sum_{j=1}^{4}\exp\big(z_j(x)/T\big)}`} />
+    <p>
+      It never changes which type ranks first. The coverage guarantee below does not depend on this step; it is there so
+      that the displayed probabilities mean more.
+    </p>
+  </section>
+
+  <section class="section" id="sets" aria-labelledby="sets-h">
+    <h2 id="sets-h">4. Conformal prediction sets</h2>
+    <p>
+      Instead of one answer, the method returns a set of neighbouring types, using split conformal
+      prediction.<Cite list={refs} id="angelopoulos-2021" /> It has four steps.
+    </p>
+
+    <h3 class="mt-8">Grow a range</h3>
+    <p>Start with the most probable type, then keep adding whichever neighbouring type is more probable.</p>
+    <Tex label="How the range grows" tex={String.raw`\begin{gathered} I_1 = \{\arg\max_k p_k(x)\} \\ I_{m+1} = I_m \cup \{\text{likelier neighbour}\} \end{gathered}`} />
+
+    <h3 class="mt-8">Score each case</h3>
+    <p>The score of a type is the total probability in the range at the moment that type joins it. A low score means the type fits well.</p>
+    <Tex label="Score formula" tex={String.raw`\begin{gathered} s(x, y) = \sum_{k \in I_{m(y)}} p_k(x) \\ m(y) = \min\{m : y \in I_m\} \end{gathered}`} />
+
+    <h3 class="mt-8">Set the threshold</h3>
+    <p>
+      Score the true type of each of the <Tex tex="n" /> calibration cases. Choose an error rate
+      <Tex tex={String.raw`\alpha`} /> (0.1 means a 90% target) and take this value from the sorted scores.
+    </p>
+    <Tex label="Threshold formula" tex={String.raw`\begin{gathered} \hat q = \lceil (n+1)(1-\alpha) \rceil\text{-th smallest of} \\ s(x_1,y_1), \dots, s(x_n,y_n) \end{gathered}`} />
+    <p>
+      If that position is larger than <Tex tex="n" />, then <Tex tex={String.raw`\hat q = \infty`} /> and every set holds
+      all four types.
+    </p>
+
+    <h3 class="mt-8">Build the set</h3>
+    <Tex label="Prediction set formula" tex={String.raw`\begin{gathered} C(x) = \{\, y : s(x,y) \le \hat q \,\} \\ {} \cup \{\arg\max_k p_k(x)\} \end{gathered}`} />
+    <p>The top type is always included, so the set is never empty. The set is always a run of neighbouring types.</p>
+    <p>If calibration cases and a new case are exchangeable (roughly: drawn from the same source in no special order), then:</p>
+    <Tex label="Coverage guarantee" tex={String.raw`\Pr\big(Y \in C(X)\big) \ge 1-\alpha`} />
+    <p>
+      This follows the greedy ordinal sets of Lu and colleagues.<Cite list={refs} id="lu-2022" /> One difference: our
+      running total includes the top type's probability, as in their exact formula but not their printed algorithm.
+    </p>
+
+    <div class="grid mt-8">
+      <div class="card">
+        <h3>Worked example</h3>
+        <p><span class="badge">Made-up numbers, not model output</span></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Type</th><th scope="col">Probability</th><th scope="col">Score</th><th scope="col">In set</th></tr></thead>
+            <tbody>
+              {probs.map((p, k) => (
+                <tr>
+                  <th scope="row">{k + 1}</th><td>{p.toFixed(2)}</td><td>{exampleScores[k]!.toFixed(2)}</td>
+                  <td>{exampleSet.includes(k) ? "Yes" : "No"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4">
+          With <Tex tex={String.raw`\hat q = ${qhat}`} />, the set is {"{"}{exampleSet.map((k) => `type ${k + 1}`).join(", ")}{"}"}.
+          The range started at type 3, then took type 2.
+        </p>
+      </div>
+      <div class="card">
+        <h3>How many calibration cases?</h3>
+        <p>Below these sizes the threshold is infinite and the sets tell you nothing.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Coverage target</th><th scope="col">Smallest n</th></tr></thead>
+            <tbody>{levels.map(({ level, n }) => <tr><th scope="row">{level}%</th><td>{n}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="mt-4">These are bare minimums. Stable coverage needs far more.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="defer" aria-labelledby="defer-h">
+    <h2 id="defer-h">5. Act or defer</h2>
+    <p><span class="badge">Planned rule</span></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Set</th><th scope="col">What happens</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One type, such as {"{3}"}</th><td>Report that type.</td></tr>
+          <tr><th scope="row">Two or more, such as {"{2, 3}"}</th><td>Defer: show the set and ask a clinician.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4">
+      A looser alternative would defer only when a set spans both sides of the steatohepatitis line, that is, contains
+      both type 2 and type 3.
+    </p>
+    <p>
+      The guarantee covers all cases taken together. It does not say how often the single-type answers, the ones not
+      deferred, are right. That has to be measured, together with how many cases are deferred.
+    </p>
+  </section>
+
+  <section class="section" id="limits" aria-labelledby="limits-h">
+    <h2 id="limits-h">What the guarantee does not promise</h2>
+    <ul class="list-disc pl-6" style="max-width: var(--measure)">
+      <li class="mb-2"><strong>Not per patient.</strong> It is an average. Guaranteeing it for each individual is not possible without further assumptions.<Cite list={refs} id="barber-2021" /></li>
+      <li class="mb-2"><strong>Not per type.</strong> A rare type can be covered less often than the target. A separate threshold for each type can address this, but needs enough calibration cases of every type.</li>
+      <li class="mb-2"><strong>Not at a new site.</strong> A different hospital, stain or scanner can break exchangeability, so coverage has to be checked again.</li>
+      <li class="mb-2"><strong>Not the biological truth.</strong> Coverage is of the pathologist's label, and pathologists disagree.</li>
+      <li class="mb-2"><strong>Not for repeated images.</strong> Several images from one patient are not independent cases; calibration should use one score per patient.</li>
+    </ul>
+    <div class="mt-6"><Disclaimer /></div>
+  </section>
+
+  <section class="section" aria-labelledby="refs">
+    <h2 id="refs">References</h2>
+    <ReferenceList ids={refs} />
+  </section>
+</Base>
