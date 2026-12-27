@@ -21,8 +21,8 @@
   },
   "acknowledgements": [],
   "links": {
-    "github": null,
-    "space": null,
+    "github": "https://github.com/Bhumika2006-hue/fatty-liver-uncertainty",
+    "space": "https://huggingface.co/spaces/bhumika-tewari-282006/fatty-liver-demo",
     "dataset": null
   },
   "papers": {
